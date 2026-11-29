@@ -326,28 +326,32 @@ what is missing.
 
 | Row | What | yes / no | Evidence |
 | --- | --- | --- | --- |
-| 1a | Formatter | | |
-| 1b | Linter | | |
-| 1c | Type checks | | |
-| 1d | Unit tests | | |
-| 1e | Pinned dependencies (lockfile) | | |
-| 2a | `.env.example` | | |
-| 2b | Architecture notes | | |
-| 2c | `AGENTS.md` | | |
-| 3a | CI | | |
-| 3b | Pre-commit hooks | | |
-| 3c | Integration checks | | |
-| 3d | Reviewable evidence | | |
+| 1a | Formatter | no | No Prettier config and no `prettier` in `package.json` |
+| 1b | Linter | no | No ESLint config and no `eslint` in `package.json`; `npm run lint` gave `Missing script: "lint"` |
+| 1c | Type checks | yes | `tsconfig.json` exists and `typescript` is in `package.json`; `npm run build` runs `tsc` (and currently fails on TS2305) |
+| 1d | Unit tests | yes | `src/booking.test.ts` and `src/filter.test.ts` exist and `vitest` is in `package.json`; 30 tests pass |
+| 1e | Pinned dependencies (lockfile) | yes | `package-lock.json` is committed |
+| 2a | `.env.example` | no | There is no `.env.example` in `app/` |
+| 2b | Architecture notes | no | No README in `app/` that says which module does what (change to `yes` if you have one) |
+| 2c | `AGENTS.md` | yes | `AGENTS.md` is in `app/`, but it contains wrong rules (see section 4) |
+| 3a | CI | no | No `.github/workflows/` in `app/` |
+| 3b | Pre-commit hooks | no | No `.husky/`, `lint-staged`, `simple-git-hooks` or `.pre-commit-config.yaml` |
+| 3c | Integration checks | no | Tests only cover `canBook` (and the filter) as functions; none renders the page or tests more than one module together |
+| 3d | Reviewable evidence | no | No CI log and no PR template; the Vitest output exists only in my report |
 
 ### 5.2 The level and the gaps
 
-**Level:** (0, 1, 2 or 3 — by the 80% rule)
-
+**Level:** 0
+Level 1 is not reached: only 3 of its 5 rows are `yes` (type checks, unit tests, lockfile), and it needs 4. The formatter and the linter are missing.
 **Missing evidence for the next level:**
 
 <!-- Name the rows and what would have to exist. Then one or two lines on the README's accuracy
      and the folder layout. -->
--
+- Level 1 needs one more row: add a linter (`eslint` and an ESLint config) or a formatter (`prettier` and its config), plus a `lint` or `format` script. With either one, 4 of 5 rows would be `yes`.
+- Level 2 would then need all three of its rows: `.env.example` (2a), architecture notes in a README (2b), and the `AGENTS.md` it already has (2c), corrected.
+- Level 3 would need CI in `.github/workflows/` (3a), a pre-commit hook (3b), an integration check of the page (3c), and reviewable evidence such as a CI log or a PR template (3d).
+
+The `app/` folder has no README of its own, so an agent has nothing to read about which module does what, and its `AGENTS.md` names a script that does not exist. The layout is clear (`src/` with `booking.ts`, `App.tsx` and tests), but nothing documents it.
 
 ---
 
