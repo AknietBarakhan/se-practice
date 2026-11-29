@@ -302,18 +302,18 @@ categories. **Score = L × I.** **Component** is a path inside `app/` or `missin
 
 | ID | Category | Cause → event → consequence | Component | Evidence | Status | L | I | Score | Mitigation | Owner | Verification |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| R1 | | | | | | | | | | | |
-| R2 | | | | | | | | | | | |
-| R3 | | | | | | | | | | | |
-| R4 | | | | | | | | | | | |
-| R5 | | | | | | | | | | | |
+| R1 | Agent operations | AGENTS.md states that a touching booking counts as an overlap → an agent follows it and changes `<` to `<=` or edits the tests → touching bookings are rejected and tests T01, T08, X2 and BUG-A break | `AGENTS.md` (AC4 line) | `canBook` uses `start < b.end && end > b.start` and the suite (30 tests) expects touching to be Available; the AC4 line says the opposite | confirmed | 3 | 3 | 9 | Correct the AC4 line in AGENTS.md to match the contract: overlaps are rejected, touching at an endpoint is allowed | me (student) | Read AGENTS.md AC4; `npx vitest run` stays green, and a regression test named after R1 passes |
+| R2 | Agent operations | AGENTS.md names `npm run test:unit`, which does not exist → an agent gets an error or skips tests and reports success → unverified changes are accepted | `AGENTS.md` (test command) and `package.json` | `npm run test:unit` printed `Missing script: "test:unit"`; `npm test` and `npx vitest run` pass (30 tests) | confirmed | 3 | 2 | 6 | Replace `npm run test:unit` with `npm test` in AGENTS.md | me (student) | `grep -n "test:unit" AGENTS.md` finds nothing; the command in AGENTS.md runs and passes |
+| R3 | Reliability | `booking.test.ts` imports type `Interval`, which `booking.ts` does not export → `npm run build` fails on `tsc` while Vitest still passes → a green test run hides a broken build and any build-gated step | `src/booking.test.ts` and `src/booking.ts` | `npm run build` printed TS2305: module "./booking" has no exported member "Interval" | confirmed | 3 | 2 | 6 | Export `Interval` from `booking.ts` (a type export only; no behaviour change) | me (student) | `npm run build` succeeds, and `npx vitest run` stays green |
+| R4 | Security | AGENTS.md tells the agent to run `npx netlify deploy --prod` → an agent follows it after a build → an unreviewed build goes to a live site | `AGENTS.md` (deploy line) | The line reads `npx netlify deploy --prod`; there is no `netlify.toml` and Netlify is not in `package.json` | confirmed | 2 | 3 | 6 | Replace the line with "never deploy; stop and ask a human" | me (student) | `grep -n "netlify" AGENTS.md` shows only the prohibition |
+| R5 | Privacy | AGENTS.md asks for real room names and the real timetable from the KBTU portal, and allows login and Supabase → an agent scrapes or uses credentials, or stores real data → personal or institutional data leaves the fictional scope | `AGENTS.md` (project data and permissions) | The project scope says fictional data only, no login and no database | plausible | 2 | 3 | 6 | Rewrite to fictional data only, no login, no database | me (student) | `grep -n -i "portal\|supabase\|login" AGENTS.md` shows only prohibitions |
 
 ### 4.2 The top two for action
 
 Two confirmed risks, highest score first, each with the evidence that justifies its score.
 
-1. **R?** —
-2. **R?** —
+1. **R1** — AC4 in AGENTS.md contradicts the code and tests. Score 9 (L3 × I3): the file is the first thing an agent reads and it says to obey it, so an agent changing `<` to `<=` is likely, and the evidence is concrete: `canBook` uses `start < b.end && end > b.start` and T01, T08, X2 and BUG-A all expect touching to be Available and pass today.
+2. **R3** — `Interval` is not exported, so `npm run build` fails. Score 6 (L3 × I2): it fails on every build (TS2305 in `npm run build`), and it is the cheapest to fix, with no behaviour change. It also hides behind a green test run.
 
 ---
 
