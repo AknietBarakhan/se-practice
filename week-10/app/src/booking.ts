@@ -2,6 +2,10 @@
 // Copy the whole canBook function below over the canBook in your own app/src/booking.ts,
 // keep everything else in your file, commit, and run your Week 07 suite.
 import type { Room } from './rooms';
+import { canBook } from './availability';
+
+export { canBook } from './availability';
+export type { Interval } from './availability';
 
 export function checkRoom(
   rooms: Room[],
@@ -19,21 +23,4 @@ export function checkRoom(
     blocked: room.blocked,
     bookings: room.bookings,
   });
-}
-
-export function canBook({ start, end, now, blocked, bookings }: {
-  start: number;
-  end: number;
-  now: number;
-  blocked: boolean;
-  bookings: { start: number; end: number }[];
-}): boolean {
-  if (!(0 <= start && start < end && end <= 1440)) return false;
-  if (!(start > now)) return false;
-  if (end - start > 120) return false;
-  if (blocked) return false;
-  for (const b of bookings) {
-    if (start < b.end && end > b.start) return false;
-  }
-  return true;
 }
