@@ -461,23 +461,30 @@ One row per missing or conflicting rule the answer reported, plus any it missed.
 
 ### 7.1 The regression test fails before the mitigation
 
-The risk it covers: **R?**. The real run, with the new test failing:
+The risk it covers: **R1**. The real run, with the new test failing:
 
 ```text
-(paste here)
+`canBook` accepts a request that touches an existing booking at an
+endpoint (for example 660–720 against a 600–660 booking). AC4 says a touching request counts as
+an overlap and must be rejected. The code checks `start < b.end && end > b.start`, a strict
+comparison, so touching is accepted.
 ```
 
 ### 7.2 The manual UI check
 
 | View | Width | What I checked | Result | Screenshot |
 | --- | --- | --- | --- | --- |
-| Desktop | | | | `evidence/ui-desktop.png` |
-| Mobile | | | | `evidence/ui-mobile.png` |
+| Desktop | ~1550 px (full browser window) | Title and filters fit on screen; checkboxes line up with their labels; Room, Current time, Start, End inputs are readable; "Check availability" button is visible; Available / Unavailable feedback (AC6); nothing cut off or overlapping | Pass with minor notes. Request: Room 101, now 09:00, start 11:00, end 12:00. Message "Available" shown in green under the button. Nothing is cut off or overlapping. Minor issues: the message is one word with no reason or time range; the label "Room (4 matching)" sits lower than "Current time" and "Start"; "End" wraps to its own row. Also, 11:00–12:00 touches the existing 10:00–11:00 booking and the page says Available, which conflicts with the AC4 text in AGENTS.md (see 7.1). | `evidence/ui-desktop.png` |
+| Mobile | ~385 px (device toolbar) | Same checks, plus no sideways scroll and readable text | Fail (layout defect). Title, inputs and select fit the width and there is no sideways scroll. Defect: in "Required equipment" the checkboxes sit at different offsets and the labels are pushed to the right edge, far from their checkboxes; "video-conference" wraps onto two lines. The screenshot ended at the End field, so the button and the Available / Unavailable message were not checked on mobile yet. | `evidence/ui-mobile.png` |
 
 ### 7.3 Tests and checks I did not run
 
 <!-- Name each one and why. "None" only if it is true. -->
--
+- Automated UI or end-to-end tests: none exist; the UI was checked by hand only.
+- Real phone: not used; mobile was checked with the browser device toolbar only.
+- Other browsers: only one browser was used (name it).
+- Real-clock behaviour: `now` is passed in as a number, so reading the actual current time is untested.
+- `checkRoom` with an unknown room id: no test exists.
 
 ---
 

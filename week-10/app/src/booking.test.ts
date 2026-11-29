@@ -192,4 +192,8 @@ describe("canBook final verification suite", () => {
     // Make sure the list was not modified
     expect(originalBookings).toEqual(copyBeforeTest);
   });
+  test('R1 AC4: request touching an existing booking at its endpoint (660–720) is rejected', () => {
+    const bookings = [{ start: 600, end: 660 }];
+    expect(canBook({ start: 660, end: 720, now: 540, blocked: false, bookings })).toBe(false);
+  });
 });
