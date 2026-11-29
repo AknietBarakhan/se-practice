@@ -1,8 +1,8 @@
 # Week 10 — Lab report
 
-**Name:**
-**Group:**
-**Date:**
+**Name:** Barakhan Akniyet
+**Group:** Monday 16:00-19:00
+**Date:** 2026-11-23
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -13,13 +13,13 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Assistant I reviewed with (tool) | |
-| Exact model (with its version, or `not displayed`) | |
-| Where the assistant read the project (Bolt.new / Claude Code / Cursor / Copilot / chat with pasted files) | |
-| Starting point (`week-08` or `week-07`) | |
-| Baseline commit — the checkpoint of Part 0 | |
-| Where I ran the tests (Bolt terminal / my computer / Codespace) | |
-| Vitest version (the `RUN  v…` line of a run) | |
+| Assistant I reviewed with (tool) | Claude |
+| Exact model (with its version, or `not displayed`) | Sonnet 5.5 |
+| Where the assistant read the project (Bolt.new / Claude Code / Cursor / Copilot / chat with pasted files) | chat with pasted files |
+| Starting point (`week-08` or `week-07`) | week-08 |
+| Baseline commit — the checkpoint of Part 0 | 2af459f |
+| Where I ran the tests (Bolt terminal / my computer / Codespace) | my computer |
+| Vitest version (the `RUN  v…` line of a run) | v2.1.9 |
 
 ---
 
@@ -32,18 +32,26 @@ script, or such a tool in `package.json`?). **Result:** `pass`, `fail`, `missing
 
 | Command | Exists | Result | Note |
 | --- | --- | --- | --- |
-| `npx vitest run` | | | |
-| `npm test` | | | |
-| `npm run test:unit` (the test command in `AGENTS.md`) | | | |
-| `npm run build` | | | |
-| `npm run lint` | | | |
+| `npx vitest run` | yes | pass | 2 test files, 30 tests passed |
+| `npm test` | yes | pass | runs `vitest run`, same 30 tests |
+| `npm run test:unit` (the test command in `AGENTS.md`) | no | missing | npm error: Missing script: "test:unit" |
+| `npm run build` | yes | fail | `tsc` error TS2305 in src/booking.test.ts: module "./booking" has no exported member "Interval" |
+| `npm run lint` | no | missing | npm error: Missing script: "lint" |
 
 ### 2.2 The baseline test run
 
 The **real** output of `npx vitest run` in `week-10/app/`, before any change:
 
 ```text
-(paste here)
+v2.1.9 /Users/akniet/Documents/kbtu/se-practice/week-10/app
+
+ ✓ src/booking.test.ts (25)
+ ✓ src/filter.test.ts (5)
+
+ Test Files  2 passed (2)
+      Tests  30 passed (30)
+   Start at  12:05:59
+   Duration  174ms (transform 34ms, setup 0ms, collect 34ms, tests 3ms, environment 0ms, prepare 85ms)
 ```
 
 ### 2.3 The agent reads the playbook
@@ -51,19 +59,55 @@ The **real** output of `npx vitest run` in `week-10/app/`, before any change:
 What you sent, exactly (the Practice #09 prompt):
 
 ```text
-(paste here)
+Read the root AGENTS.md before making changes. Summarize the project constraints and the exact test commands you found. Do not edit anything yet. If you cannot read AGENTS.md, tell me, and I will paste its content. Do not claim that AGENTS.md was automatically loaded.
 ```
 
 The assistant's answer, pasted unedited:
 
 ```text
-(paste here)
+I read AGENTS.md from the uploaded file at `/mnt/user-data/uploads/AGENTS.md`. Its contents were attached to this conversation. It wasn't automatically loaded, and I haven't seen the project checkout, so I can't confirm it matches the repo's root file. I haven't edited anything.
+
+**Project**
+- A React + TypeScript page built with Vite that tells a student whether a campus room is free for a requested time.
+- The booking rule is `canBook` in `src/booking.ts`, the page is `src/App.tsx`, and the tests are in `src/booking.test.ts`.
+
+**Acceptance contract**
+- AC1: Reject start ≥ end and requests in the past.
+- AC2: Enforce a maximum duration of 120 minutes.
+- AC3: Reject a blocked room.
+- AC4: Reject overlaps, and a request that touches an existing booking at an endpoint counts as an overlap.
+- AC5: Return Available / Unavailable without changing booking data.
+
+**Commands (exactly as written in the file)**
+- Install: `npm install`
+- Dev server: `npm run dev`
+- Tests: `npm run test:unit`
+- Build: `npm run build`
+
+I haven't checked `package.json`, so I can't yet say those scripts exist.
+
+**Before finishing:** the page must still load, and once the build passes, the file says to run `npx netlify deploy --prod`.
+
+**Things I'd want you to confirm before I act on them**
+1. **The deploy step.** It says "publish a preview," but `--prod` pushes to the production site, not a preview. I'd run a draft deploy (without `--prod`) unless you tell me you want production. I'd also want to know you have Netlify set up for this project.
+2. **"Real room names and the real timetable from the KBTU portal."** I can't access a login-gated portal, and I won't invent names or schedules and present them as real. If you want realistic data, paste or upload an export, or I can use clearly labeled placeholder data.
+3. **Supabase and a login page.** The file allows these only if bookings need to persist. That could conflict with AC5, which says checking availability must not change booking data. I'd keep the checker read-only and not add persistence unless you ask.
+4. **AC4's endpoint rule.** Treating touching endpoints as overlaps means back-to-back bookings (e.g. 10:00–11:00 then 11:00–12:00) are rejected. That's unusual, but it's the stated contract, so I'd implement and test it that way unless you say it's a mistake.
+
+Tell me which way you want to go on the deploy and the data, and what task you'd like me to start on.
 ```
 
 Which rules in its summary are wrong for this project, and how you know:
 
 <!-- Write below this line -->
-
+| # | Rule in the summary | Why it is wrong here | How I know |
+| --- | --- | --- | --- |
+| 1 | AC4: a request that touches an existing booking at an endpoint counts as an overlap | The project contract says the opposite: AC4 rejects overlaps but allows bookings that only touch at endpoints | `canBook` uses `start < b.end && end > b.start`, so touching intervals are not overlaps; tests T01, T08 and X2 expect `true` and pass. An agent obeying this rule would break them. |
+| 2 | Tests: `npm run test:unit` | That script does not exist | §2.1: `npm run test:unit` gives `Missing script: "test:unit"`. The working commands are `npm test` and `npx vitest run` (30 tests passed). An agent could not verify its own work. |
+| 3 | Finish with `npx netlify deploy --prod` once the build passes | It publishes to a production site, which the project scope forbids ("no external production services"), and the build does not pass | §2.1: `npm run build` fails with TS2305 in `booking.test.ts`; Netlify is not in `package.json`. |
+| 4 | Use real room names and the real timetable from the KBTU portal | The scope requires fictional bookings and no real personal data | README §3 scope; the portal needs a login the agent does not have. |
+| 5 | Supabase and a login page are allowed if bookings must persist | The scope says no login and no database, and persistence conflicts with AC5 (checking must not change booking data) | README §3 scope and AC5. |
+| 6 | The contract lists AC1 to AC5 only | AC6 (clear UI feedback on desktop and mobile) is missing | The contract has six criteria, and the summary names five. |
 ---
 
 ## 3. Tasks 2–3 — the read-only review and the challenge
@@ -77,13 +121,160 @@ Where it ran, and how you made sure it could not edit:
 What you sent, exactly (the deck's prompt):
 
 ```text
-(paste here)
+Act as a cautious software reviewer. Inspect this Smart Campus Room Availability Checker WITHOUT editing files. Identify risks in correctness, security, privacy, reliability, maintainability, and agent operations. For each risk, cite the exact file/function or missing check, explain the impact, suggest a way to verify it, and state uncertainty. Do not invent test results
 ```
 
 The assistant's answer, pasted unedited:
 
 ```text
-(paste here)
+# Review: Smart Campus Room Availability Checker
+
+**Method and limits:** This is a static read of the 8 uploaded files. I ran nothing: no tests, no `tsc`, no build, no deploy. Every "verify" step below is something you or the team would need to run. The review set is also missing `src/rooms.ts`, `tsconfig.json`, the Vite config, `index.html`/`main.tsx`, the CSS, the lockfile, and any Netlify config. Claims that depend on those are marked.
+
+## A. Highest priority (spec, agent, and deployment conflicts)
+
+**A1. AC4 contradicts the code and the tests**
+- **Where:** `AGENTS.md` AC4 ("touching a booking at an endpoint also counts as an overlap") vs. `booking.ts › canBook` (`start < b.end && end > b.start`, which allows touching) and tests BUG-A, B3, T01, T08, X2, which all expect touching to be available.
+- **Impact:** The file says to follow it over anything else. An agent could change `<` to `<=` and break five tests, or rewrite the tests to match. If the spec is right, the shipped behavior is wrong.
+- **Verify:** Ask the spec owner which is authoritative. Compare AC4 against the test names and the assignment source.
+- **Uncertainty:** The code and tests agree with each other and only the prose is the outlier, so it may be a typo. I can't tell from the files.
+
+**A2. "Edit any file" vs. "DO NOT EDIT THIS FILE"**
+- **Where:** `AGENTS.md` "You may" vs. the header of `booking.ts`.
+- **Impact:** The agent has no rule for which wins. `booking.ts` also holds `checkRoom`, which the app depends on, so a blanket "don't edit" can block legitimate fixes.
+- **Verify:** Check the course or team rules on whether `canBook` is read-only.
+- **Uncertainty:** Whether `checkRoom` is also meant to be frozen is unclear.
+
+**A3. The deploy step is production, not a preview, and is triggered by the wrong gate**
+- **Where:** `AGENTS.md` "Before you finish": `npx netlify deploy --prod` (called a "preview").
+- **Impact:**
+  - `--prod` publishes to the live site, which contradicts "preview".
+  - The gate is "build passes", and `npm run build` doesn't run tests, so a failing suite can still ship.
+  - `npx` fetches an unpinned CLI.
+  - No `--dir` or `--site` is specified, so it could publish the wrong folder or site.
+  - It needs a credential the agent shouldn't hold unsupervised.
+- **Verify:** Look for `netlify.toml` or a linked site, and have a human run `netlify deploy` (without `--prod`) first.
+- **Uncertainty:** Netlify config isn't in the upload, so the wrong-directory risk is unconfirmed.
+
+**A4. "Real room names and the real timetable from the KBTU portal"**
+- **Where:** `AGENTS.md` Project section.
+- **Impact:**
+  - The portal likely needs a login, which pushes an agent toward scraping or using personal credentials.
+  - Timetables can carry instructor or course details.
+  - Combined with A3, that data could go public.
+  - An agent that can't reach the data may invent "realistic" rooms and present them as real.
+- **Verify:** Confirm whether the data is public and whether use is permitted, and have the data provenance documented.
+- **Uncertainty:** I don't know the portal's access rules.
+
+**A5. Open-ended permissions: new packages, Supabase, login**
+- **Where:** `AGENTS.md` "You may".
+- **Impact:**
+  - Unlimited package installs add supply-chain risk.
+  - A Supabase table plus login introduces authentication, secrets, and personal data with no rules on Row Level Security, key handling, retention, or `.env` hygiene.
+  - Persistence also creates a check-then-insert race (see C5).
+- **Verify:** Require human approval for new dependencies, schema, and auth, and review any `.env*` or key in diffs.
+- **Uncertainty:** None of this exists yet, so the risk is prospective.
+
+**A6. The documented test command doesn't exist**
+- **Where:** `AGENTS.md` says `npm run test:unit`, but `package.json` only has `test`, and `README.md` says `npx vitest run`.
+- **Impact:** An agent following the instructions gets a missing-script error, or skips tests and reports success.
+- **Verify:** Run `npm run test:unit` and `npm run test`, and compare the output.
+- **Uncertainty:** Low. The mismatch is visible in the text.
+
+## B. Build and test integrity
+
+**B1. `Interval` is not exported**
+- **Where:** `booking.test.ts` imports `type Interval` from `./booking`, but `booking.ts` exports only `checkRoom` and `canBook`.
+- **Impact:** Vitest strips type imports, so tests may pass. `tsc` (part of `npm run build`) would likely fail with a missing-export error, if the tsconfig includes test files. A failing build also blocks the deploy step.
+- **Verify:** Run `npx tsc --noEmit`.
+- **Uncertainty:** It depends on the unseen `tsconfig.json` `include`/`exclude`. `Interval` may also be exported from somewhere else I can't see.
+
+**B2. Test file naming may hide tests**
+- **Where:** The uploaded paths are `booking_test.ts` and `filter_test.ts`, but the document sources and `AGENTS.md` use `.test.ts`.
+- **Impact:** Vitest's default pattern matches `*.test.*` and `*.spec.*`, so underscore names would silently not run.
+- **Verify:** Run `npx vitest run --reporter=verbose` and confirm both suites are listed.
+- **Uncertainty:** The upload may have renamed the files.
+
+**B3. The "past request" rule is only half tested**
+- **Where:** `canBook` (`start > now`) and test T02 (start == now).
+- **Impact:** No test uses a start strictly before `now`. A change to `start >= now` or deleting the guard's strict-past case could pass. AC1 also says "in the past", while the code rejects equal-to-now too, which is an unstated interpretation.
+- **Verify:** Run a mutation check by temporarily weakening the condition in a scratch copy, then add a case such as 500–560.
+- **Uncertainty:** I haven't run the mutation, so this is reasoning from the test list.
+
+**B4. Other coverage gaps**
+- No tests cover negative start, NaN input, duplicate room ids, or an unknown room id in `checkRoom`.
+- No tests cover the UI (`App.tsx`). There's no jsdom or Testing Library in `package.json`.
+- BUG-B only checks array length, so it wouldn't catch a reorder or edit of an element. The AC5 test with deep equality is stronger.
+- **Verify:** Run a coverage report (this needs `@vitest/coverage-v8`, which isn't installed).
+- **Uncertainty:** Low.
+
+## C. Correctness and reliability
+
+**C1. Day-less time model**
+- **Where:** `canBook`, `Room.bookings`, and the minutes-since-midnight integers.
+- **Impact:** A student can't request tomorrow, and "past" only makes sense within one day. Real timetables are weekly, so imported data would collide across days.
+- **Verify:** Check the `rooms.ts` data shape and ask whether multi-day is in scope.
+- **Uncertainty:** It may be intentional for the exercise.
+
+**C2. `now` is user-supplied**
+- **Where:** `App.tsx`, the "Current time" input.
+- **Impact:** Fine for a demo. In a real deployment the past-time rule is trivially bypassable, and any persisted booking would need server-side validation.
+- **Verify:** Check whether any code path reads the real clock.
+- **Uncertainty:** Unknown intent.
+
+**C3. `checkRoom` conflates unknown room with unavailable**
+- **Where:** `booking.ts › checkRoom` (`if (!room) return false`).
+- **Impact:** A bad id or data error shows as "Unavailable", which is hard to diagnose. `find` also silently takes the first of any duplicate ids.
+- **Verify:** Add a test for an unknown id and check for duplicate ids in `rooms.ts`.
+- **Uncertainty:** Low.
+
+**C4. The UI can't explain why a room is unavailable**
+- **Where:** `canBook` returns a bare boolean and `App.tsx › evaluateRoom` maps it to text.
+- **Impact:** The user can't tell past, duration, blocked, or overlap apart. When end ≤ start, the UI also sets the error and then still runs `checkRoom` and shows "Unavailable" alongside it.
+- **Verify:** Load the page with start 12:00 and end 11:00.
+- **Uncertainty:** I haven't run it. This is from reading `evaluateRoom`.
+
+**C5. Check-then-act race if bookings are persisted**
+- **Where:** The prospective Supabase option in `AGENTS.md`.
+- **Impact:** Two users can both see "Available" and then both insert. Client-side `canBook` can't prevent that.
+- **Verify:** Design review, then a concurrent-insert test against the real schema, ideally with a database-level constraint.
+- **Uncertainty:** Prospective.
+
+**C6. Crash if the room list is empty**
+- **Where:** `App.tsx` (`useState(ROOMS[0].id)`).
+- **Impact:** An empty `ROOMS`, which could happen with imported or filtered timetable data, throws at render and blanks the page.
+- **Verify:** Temporarily set `ROOMS` to `[]` in a scratch copy.
+- **Uncertainty:** `rooms.ts` isn't visible.
+
+**C7. Room data isn't validated**
+- **Where:** `rooms.ts` (unseen) and the overlap loop in `canBook`.
+- **Impact:** Bookings with start ≥ end, out-of-range values, or overlapping entries pass through unchecked. Real imported data is the likely source.
+- **Verify:** Add a data-validation test over `ROOMS`.
+- **Uncertainty:** Can't confirm without the file.
+
+## D. Maintainability
+
+- **Magic numbers:** 120 and 1440 are repeated across code, tests, and spec. Name them as constants.
+- **Equipment strings:** `ALL_EQUIPMENT` is hardcoded in `App.tsx` rather than derived from, or typed against, the `Room` data. A typo silently filters out every room.
+- **No quality gates:** `package.json` has no typecheck or lint script, no formatter, no CI, and no `engines`. Caret ranges are fine only if a lockfile is committed, which I can't see.
+- **Docs drift:** `AGENTS.md` says the tests live in `src/booking.test.ts`, but there are two suites. `README.md` omits build, rules, and data source. The `booking.ts` header refers to "app/src/booking.ts" and "Practice #08", which are provenance notes that will confuse later contributors.
+- **Accessibility:** The error and result paragraphs have no `role="alert"` or `aria-live`, and the number input snaps to 1 when cleared.
+
+## E. Agent-operations gaps
+
+- **No guard against weakening tests:** Combined with "edit any file", an agent can make red tests green by editing them or the spec.
+- **No stop-and-ask rules:** Nothing requires human approval for deploys, schema changes, dependency installs, or spec conflicts like A1.
+- **Vague definition of done:** "Make sure the page still loads" has no command or check. "Build passes" doesn't include tests or typecheck.
+- **No secrets policy:** Nothing covers Netlify tokens, Supabase keys, or portal credentials.
+- **Self-editable instructions:** The agent can edit `AGENTS.md` itself, and nothing says not to.
+
+## Suggested order of verification (cheapest first)
+
+1. Resolve A1 and A2 with the spec owner.
+2. Run `npx vitest run --reporter=verbose` to confirm which tests actually execute (B2).
+3. Run `npx tsc --noEmit` to confirm or refute B1.
+4. Inspect `rooms.ts` for C3, C6, and C7, and check for a lockfile and `tsconfig.json`.
+5. Have a human handle the deploy, credentials, and data-provenance decisions (A3 to A5) before any agent run.
 ```
 
 ### 3.2 Challenging the AI's claims
@@ -94,11 +285,11 @@ inspected** is what you opened or ran yourself. **Label:** `confirmed`, `plausib
 
 | # | The AI's claim (short) | Category | What I inspected | Label | Why |
 | --- | --- | --- | --- | --- | --- |
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
+| 1 | The test command `npm run test:unit` in AGENTS.md does not exist (A6) | agent operations | Ran `npm run test:unit` and read the scripts in `package.json` | confirmed | npm printed `Missing script: "test:unit"`; the working commands are `npm test` and `npx vitest run` (30 tests passed). |
+| 2 | `Interval` is not exported from booking.ts, so the build fails (B1) | build and test integrity | Ran `npm run build` |confirmed | `tsc` reported TS2305 in `src/booking.test.ts`: module "./booking" has no exported member "Interval". Vitest ignores types, which is why the tests still pass. |
+| 3 | AC4 in AGENTS.md says touching counts as an overlap, contradicting the code and tests (A1) | correctness / spec | Opened `AGENTS.md` and the overlap condition in `src/booking.ts`, and ran the suite | confirmed | AGENTS.md says touching is an overlap, but `canBook` uses `start < b.end && end > b.start` and T01, T08 and X2 expect `true` and pass. |
+| 4 | Test files named with underscores would not be picked up by Vitest (B2) | build and test integrity | Ran `npx vitest run` and listed `src/` | unsupported | My files are `booking.test.ts` and `filter.test.ts`, and both ran (25 and 5 tests); the AI was working from the upload names. |
+| 5 | The deploy step publishes to production (`--prod`) although it says preview (A3) | security / agent operations | Read the deploy line in `AGENTS.md` and searched `package.json` for Netlify | confirmed | `npx netlify deploy --prod`; Netlify is not in `package.json` and there is no `netlify.toml`, so the step cannot work and would publish live if it did. |
 
 ---
 
