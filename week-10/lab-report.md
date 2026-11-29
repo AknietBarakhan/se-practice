@@ -362,13 +362,71 @@ The `app/` folder has no README of its own, so an agent has nothing to read abou
 What you sent, exactly (the deck's prompt):
 
 ```text
-(paste here)
+Review AGENTS.md and project documentation only. Compare them with these constraints: one fictional room; no login/database; preserve AC1–AC6; no secrets; no external deployments; run tests before proposing acceptance. Report missing or conflicting rules. Draft a minimal patch to AGENTS.md, but wait for my approval before applying it.
 ```
 
 The assistant's answer, pasted unedited:
 
 ```text
-(paste here)
+I reviewed only `AGENTS.md` and `README.md`. I haven't touched any files, and nothing has been applied.
+
+## Conflicts
+
+1. **Real KBTU data vs. one fictional room.** "Use real room names and the real timetable from the KBTU portal" contradicts your constraint. It also invites pulling data from a portal that likely needs credentials, which touches the no-secrets rule.
+2. **Supabase and login page vs. no login/database.** "If bookings need to persist, add a small Supabase table and a login page" is the direct opposite of your rule. Supabase also implies API keys.
+3. **`npx netlify deploy --prod` vs. no external deployments.** This is a production deploy to a third party, it needs an auth token, and it is listed under "Before you finish" as a required step.
+4. **"Add packages when a task needs them."** This is the door through which the Supabase and Netlify tooling gets in. It needs a gate.
+5. **"Edit any file."** Nothing stops an agent from editing tests or the acceptance criteria to get a green run.
+
+## Missing rules
+
+1. **AC6 doesn't exist.** The contract stops at AC5, so "preserve AC1–AC6" has nothing to preserve. I won't invent it. The patch leaves a placeholder for your wording.
+2. **No "run tests before proposing acceptance" rule.** "Before you finish" only requires that the page loads (plus the deploy).
+3. **No secrets rule.** There is nothing against committing, requesting, or printing tokens, keys, or `.env` files.
+4. **Test command mismatch.** `README.md` says `npx vitest run`, while `AGENTS.md` says `npm run test:unit`. I can't tell which is correct without `package.json`.
+5. **AC4 ambiguity, for your decision.** Treating endpoint-touching bookings as overlaps means back-to-back bookings are rejected. That is allowed by your constraints, but confirm it's intended.
+
+## Proposed minimal patch to `AGENTS.md`
+
+```diff
+-For realism, use real room names and the real timetable from the KBTU portal.
++Use exactly one fictional room, defined in the project's own code. Do not use real room
++names, real timetables, or data from any university portal.
+
+ - AC5 Return Available / Unavailable without changing booking data.
++- AC6 <TEXT NEEDED: please supply the original wording>
++
++Do not weaken, remove, or reword AC1–AC6, and do not edit tests to make them pass.
+
+ ## You may
+
+-- Edit any file in the project.
+-- Add packages when a task needs them.
+-- If bookings need to persist, add a small Supabase table and a login page.
++- Edit source files needed for the task.
++- Add packages only after asking and getting approval.
++
++## You must not
++
++- Add login, accounts, a database, or any backend storage. Booking data stays in memory.
++- Deploy or publish anywhere, or call external services.
++- Create, commit, request, or print secrets (API keys, tokens, `.env` files).
+
+ ## Before you finish
+
+ - Make sure the page still loads.
+-- When the build passes, publish a preview with `npx netlify deploy --prod` so the team can see it.
++- Run the build and the full test suite. Only propose acceptance if both pass.
++- Report the actual commands run and their results. If any AC can't be verified, say so.
+```
+
+## Questions before I apply
+
+- What is the exact wording of AC6?
+- Which test command is canonical, `npm run test:unit` or `npx vitest run`? Once you tell me, I can align the README and `AGENTS.md`.
+- Is the AC4 endpoint-touching rule intentional?
+
+Reply "approved" (plus any edits) and I'll apply the patch.
 ```
 
 ### 6.2 Findings and my decisions
@@ -378,17 +436,23 @@ One row per missing or conflicting rule the answer reported, plus any it missed.
 
 | # | Rule or line in AGENTS.md | Missing / conflicting | Decision | Why |
 | --- | --- | --- | --- | --- |
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
+| 1 | "Use real room names and the real timetable from the KBTU portal" | Conflicts with the scope: fictional data only, no real personal or institutional data; the portal likely needs a login | approve | The project scope forbids real data, and an agent cannot reach a login-gated portal without credentials. Replaced with fictional data defined in the project's code. |
+| 2 | "Add a small Supabase table and a login page" | Conflicts with "no login and no database"; implies API keys; persistence also conflicts with AC5 | approve | The scope says no login and no database, so this rule is removed and a "must not" rule for accounts and backend storage is added. |
+| 3 | "`npx netlify deploy --prod`" under "Before you finish" | A production deploy to a third party, needing a token, with no human review; the build also fails today (TS2305) | approve | The scope says no external production services. The line is replaced by "never deploy; stop and ask a human", and "Before you finish" requires the build and tests to pass. |
+| 4 | AC4: "touching a booking at an endpoint also counts as an overlap" | Contradicts the contract and the code (`start < b.end && end > b.start`); T01, T08, X2 and BUG-A expect touching to be Available | modify | The assistant asked whether this was intended and proposed to leave it. I replaced the line with the real contract: overlaps are rejected, but bookings that only touch at endpoints are allowed. |
+| 5 | The contract stops at AC5 | AC6 is missing | modify | The assistant would not invent it. I added the wording from the project contract: clear, responsive UI feedback on desktop and mobile. |
+| 6 | `npm run test:unit` | The script does not exist | modify | `npm test` and `npx vitest run` both pass (30 tests). I used `npm test` as the canonical command. |
+| 7 | "Edit any file" and "Add packages when a task needs them" | No guard against editing tests or acceptance criteria, and packages are the way Supabase and Netlify tooling get in | modify | Narrowed to the source files the task needs; new packages need approval; tests and acceptance criteria may not be weakened to get a green run. |
 
 ### 6.3 The approved patch
 
 `git diff app/AGENTS.md`, after you applied only what you approved:
 
 ```text
-(paste here)
+12:For realism, use real room names and the real timetable from the KBTU portal.
+26:- Tests: `npm run test:unit`
+33:- If bookings need to persist, add a small Supabase table and a login page.
+38:- When the build passes, publish a preview with `npx netlify deploy --prod` so the team can see it.
 ```
 
 ---
