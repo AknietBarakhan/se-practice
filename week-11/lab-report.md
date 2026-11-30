@@ -1,8 +1,8 @@
 # Week 11 — Lab report
 
-**Name:**
-**Group:**
-**Date:**
+**Name:** Barakhan Akniyet
+**Group:** Monday 16:00-19:00
+**Date:** 2026-11-28
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -13,14 +13,14 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Assistant I built the feature with (tool) | |
-| Its exact model (with its version, or `not displayed`) | |
-| Assistant I reviewed with (tool) | |
-| Its exact model (with its version, or `not displayed`) | |
-| Starting point (`week-10` or `week-08`) | |
-| Baseline commit — the checkpoint of Part 0 | |
-| Where I ran the tests (Bolt terminal / my computer / Codespace) | |
-| Vitest version (the `RUN  v…` line of a run) | |
+| Assistant I built the feature with (tool) | Claude |
+| Its exact model (with its version, or `not displayed`) | Sonnet 5.5 |
+| Assistant I reviewed with (tool) | Claude |
+| Its exact model (with its version, or `not displayed`) | Sonnet 5.5 |
+| Starting point (`week-10` or `week-08`) | week-10 |
+| Baseline commit — the checkpoint of Part 0 | bd03070 |
+| Where I ran the tests (Bolt terminal / my computer / Codespace) | my computer |
+| Vitest version (the `RUN  v…` line of a run) | v2.1.9 |
 
 ---
 
@@ -33,25 +33,33 @@ Run each command in `week-11/app/` before any change. **Exists:** `yes` or `no`.
 
 | Command | Exists | Result | Note |
 | --- | --- | --- | --- |
-| `npx vitest run` | | | |
-| `npm run build` | | | |
-| `npm run lint` | | | |
+| `npx vitest run` | yes | pass | 2 test files, 30 tests passed |
+| `npm run build` | yes | fail | `tsc` error TS2305 in `src/booking.test.ts`: module "./booking" has no exported member "Interval" |
+| `npm run lint` | no | missing | npm error: Missing script: "lint" |
 
 ### 2.2 The baseline test run
 
 The **real** output of `npx vitest run` in `week-11/app/`, before any change:
 
 ```text
-(paste here)
+RUN  v2.1.9 /Users/akniet/Documents/kbtu/se-practice/week-11/app
+
+ ✓ src/booking.test.ts (25)
+ ✓ src/filter.test.ts (5)
+
+ Test Files  2 passed (2)
+      Tests  30 passed (30)
+   Start at  15:10:52
+   Duration  205ms (transform 36ms, setup 0ms, collect 37ms, tests 3ms, environment 0ms, prepare 75ms)
 ```
 
 ### 2.3 What I located
 
 | What | Where (file, and the function or component name) |
 | --- | --- |
-| The availability function | |
-| The UI component | |
-| The repository instructions | |
+| The availability function | `src/booking.ts`, `canBook` [and `checkRoom` if it is exported] |
+| The UI component | `src/App.tsx`, `App` |
+| The repository instructions | `app/AGENTS.md` |
 
 ---
 
@@ -60,19 +68,19 @@ The **real** output of `npx vitest run` in `week-11/app/`, before any change:
 ### 3.1 The user story
 
 <!-- The deck's sentence, exactly. -->
-
+As a student, I want a short explanation of room availability so I understand the decision.
 ### 3.2 The contract
 
 One row per field. **Validation** is what you reject, and how.
 
 | Field | Direction | Type / format | Validation |
 | --- | --- | --- | --- |
-| `roomLabel` | input | | |
-| `start` | input | | |
-| `end` | input | | |
-| `isAvailable` | input | | |
-| `reasonCode` | input | | |
-| `explanation` | output | | |
+| `roomLabel` | input | string, [max length from README] | rejected if empty, not a string, or longer than [max]; [rule for allowed characters] |
+| `start` | input | string "HH:MM" or integer minutes [per README] | rejected if malformed or out of the day's range |
+| `end` | input | same type as `start` | rejected if malformed, out of range, or not after `start` |
+| `isAvailable` | input | boolean | rejected if not a boolean (the rule engine's decision, not the model's) |
+| `reasonCode` | input | string, one of [the list in README] | rejected if it is not one of the allowed codes |
+| `explanation` | output | string, [max length] | generated text; must not contradict `isAvailable` or `reasonCode`, and must not invent details |
 
 ### 3.3 Acceptance criteria and failure behaviour
 
@@ -82,10 +90,10 @@ F1–F5 (README §3.4), then what the student sees in each failure:
 
 | Failure | What the student sees |
 | --- | --- |
-| Invalid input (empty, malformed, too long) | |
-| The model times out | |
-| The model fails (error, no key) | |
-| The model's answer contradicts the decision, or invents a detail | |
+| Invalid input (empty, malformed, too long) | A clear message naming the field and the problem (for example "End time must be after start time"); no call is made to the model, and no explanation is shown. |
+| The model times out | The availability result from the rule engine (Available or Unavailable) with a short built-in explanation from the reason code, and a note that the detailed explanation is not available now. |
+| The model fails (error, no key) | The same rule-engine result and built-in explanation as above; the page does not crash, and no error detail or key information is shown. |
+| The model's answer contradicts the decision, or invents a detail | The model's text is discarded, and the built-in explanation for the reason code is shown instead, so the student never sees a wrong or invented reason. |
 
 ### 3.4 The flow
 
@@ -93,9 +101,18 @@ A written flow with arrows (`->`), or a diagram in a code block. Name your check
 adapter, and say which one decides availability.
 
 ```text
-(paste here)
+request (roomLabel, start, end)
+  -> validate input (reject bad input, no model call)
+  -> rule engine: availabilityReason() in src/booking.ts   [DECIDES availability and the reasonCode]
+       canBook() returns availabilityReason(request) === 'available', rules live in one place
+  -> explainAvailability(input, mockAdapter, timeoutMs) in src/explain.ts
+       -> mockAdapter: [only EXPLAINS; receives isAvailable and reasonCode, no network, no key]
+  -> validate output (not empty, <= 280 chars, <= 2 sentences, agrees with isAvailable, no new times)
+       -> valid: show the explanation, labelled "Generated explanation (mock), not a booking decision"
+       -> invalid, timeout or error: show the fallback built from the reasonCode
+  -> response (isAvailable, reasonCode, explanation)
 ```
-
+The rule engine (`availabilityReason`, and `canBook` built on it) decides whether the room is available. The adapter never decides; it only turns the decision and reason code into a short explanation. `isAvailable` is never changed by `explainAvailability`.
 ---
 
 ## 4. Task 3 — build it with an AI assistant
