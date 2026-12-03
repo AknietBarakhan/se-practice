@@ -114,7 +114,9 @@ const POSITIVE_CLAIM =
 
 /** Replace the room label so its words cannot trip the checks below. */
 function maskLabel(text: string, label: string): string {
-  return text.toLowerCase().split(label.toLowerCase()).join(' room ');
+  const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, 'giu');
+  return text.replace(re, ' room ').toLowerCase();
 }
 
 export function validateOutput(
