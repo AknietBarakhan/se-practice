@@ -105,8 +105,13 @@ export function validateInput(
 
 // --------------------------------------------------------------- output
 
-const NEGATIVE =
-  /\b(?:not|no|cannot|unavailable|blocked|overlaps?|conflicts?|too long|longer|invalid|past|already|taken)\b|n't\b/;
+const REASON_SIGNAL: Record<Exclude<ReasonCode, 'available'>, RegExp> = {
+  overlap: /\b(?:overlaps?|conflicts?|already booked|existing booking|another booking)\b/,
+  room_blocked: /\b(?:blocked|closed|not open)\b/,
+  invalid_time: /\b(?:invalid|not valid|start must|before the end|doesn't work)\b/,
+  past_time: /\b(?:passed|in the past|already)\b/,
+  too_long: /\b(?:120|limit|limited|too long|longer|shorter)\b/,
+};
 const NEGATIVE_FOR_AVAILABLE =
   /\b(?:unavailable|not available|cannot|can not|too long|invalid|blocked|overlaps?|already booked|booked by|rejected|declined)\b|n't (?:be )?(?:booked|available|possible)|\bnot (?:be )?(?:booked|possible)/;
 const POSITIVE_CLAIM =
@@ -150,7 +155,8 @@ export function validateOutput(
     if (NEGATIVE_FOR_AVAILABLE.test(masked)) return { ok: false, reason: 'contradicts available status' };
   } else {
     if (POSITIVE_CLAIM.test(masked)) return { ok: false, reason: 'contradicts unavailable status' };
-    if (!NEGATIVE.test(masked)) return { ok: false, reason: 'does not convey that it is unavailable' };
+    if (!REASON_SIGNAL[input.reasonCode as Exclude<ReasonCode, 'available'>].test(masked))
+      return { ok: false, reason: 'does not give the reason for the decision' };;
   }
 
   return { ok: true, explanation: text };
