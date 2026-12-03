@@ -205,12 +205,12 @@ describe('E1-E9 required cases', () => {
     expect(explanationLabel('fallback')).toMatch(/not a booking decision/i);
   });
 
-  test('V1 F2: a one-letter room label cannot hide "available" from the contradiction check', () => {
+  test('V3 F2: a one-letter room label cannot hide "available" from the contradiction check', () => {
   const out = validateOutput({ explanation: 'A is available, no problem at 10:00.' }, base('overlap', { roomLabel: 'A' }));
   expect(out.ok).toBe(false);
   });
   
-  test('V2 F2: a neutral answer that merely contains "no" is not accepted for an overlap', async () => {
+  test('V4 F2: a neutral answer that merely contains "no" is not accepted for an overlap', async () => {
   const r = await explainAvailability(base('overlap'), returning('No worries, Room A is open from 10:00 to 11:00.'));
   expect(r).toMatchObject({ ok: true, source: 'fallback', fallbackReason: 'invalid_output', isAvailable: false });
   });
