@@ -204,4 +204,8 @@ describe('E1-E9 required cases', () => {
     expect(r).toMatchObject({ ok: true, source: 'fallback', isAvailable: false });
     expect(explanationLabel('fallback')).toMatch(/not a booking decision/i);
   });
+  test('V1 F2: a one-letter room label cannot hide "available" from the contradiction check', () => {
+  const out = validateOutput({ explanation: 'A is available, no problem at 10:00.' }, base('overlap', { roomLabel: 'A' }));
+  expect(out.ok).toBe(false);
+});
 });
