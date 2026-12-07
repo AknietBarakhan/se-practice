@@ -99,14 +99,18 @@ How each build will **show** the criterion: the field, the message, the rule.
 
 | Part | File in `app/` (and function) | What it does |
 | --- | --- | --- |
-| Validation | | |
-| Availability calculation | | |
-| UI display | | |
+| Validation | `src/validate.ts`: `validateRequest` | Checks start (HH:MM), duration (integer 1–120) and now; returns a validation error and the reason code (`invalid_time`, `too_long`, `past_time`) without touching the bookings. |
+| Availability calculation | `src/booking.ts`: `availabilityReason`, `canBook` | Decides `isAvailable` and the `reasonCode` from start, duration, now, `roomBlocked` and `bookings` (B1, B2). Pure, no UI, never changes bookings. |
+| UI display | `src/App.tsx` | Start and duration inputs, B1 and B2 list, shows `isAvailable`, `reasonCode` and the message; no rule logic inside. |
 
 ### 4.2 How to run it
 
 ```text
-(paste here)
+cd week-12/app
+npm install
+npm run dev      # open the printed address, usually http://localhost:5173
+npx vitest run   # tests
+npm run build
 ```
 
 ### 4.3 The implementation prompt and the answer
@@ -115,14 +119,38 @@ What you sent, exactly (the deck's prompt with `[environment]` replaced, and the
 it):
 
 ```text
-(paste here)
+Act as a software engineering assistant. Implement the Smart Campus availability contract in my computer (VS Code, React + TypeScript, Vite, Vitest). Keep all six acceptance criteria unchanged. Use fictional data only. Separate deterministic booking rules from presentation. Explain limitations and provide tests. Do not invent successful test results.
 ```
 
 The assistant's answer, pasted unedited (its description of each changed file is enough if the code
 is long):
 
 ```text
-(paste here)
+I built the project and ran it in my own sandbox, because I can't reach your computer. In that sandbox `tsc --noEmit` passed and `vitest run` reported 41 tests passed in 2 files (36 domain, 5 UI). Those are real outputs, but they are from my environment, so run it on your machine too.
+
+To use it, unzip `smart-campus.zip`, then run `npm install`, `npm test` and `npm run dev` in VS Code's terminal.
+
+**Structure**
+- `src/domain/availability.ts` holds `checkAvailability()`, which is pure TypeScript with no React, DOM, clock or randomness. It applies rules 1–6 in the contract's order and never mutates its input.
+- `src/domain/fixedData.ts` holds B1 10:00–11:00 and B2 14:00–15:00, frozen, with `now` defaulting to 09:00.
+- `src/ui/` holds the form, the booking list and the result display. It only calls the domain function. Turning typed text into a number is a presentation helper, and the domain decides validity.
+- Field names and the six codes are spelled exactly as in the contract.
+
+**Acceptance criteria**
+SC1–SC6 are unchanged and each is covered by the tests. The shared criteria and the Week 10 AC1–AC6 are different lists, and I kept to SC1–SC6.
+
+**Tests**
+- T1–T7 are a table that matches your §3.5 Input and Expected columns.
+- T8 runs T1–T7 and then checks the bookings are still exactly B1 and B2. It also runs on a mutable copy to show the function itself doesn't change data. A UI test repeats it after several checks.
+- Extra tests cover rule order, start equal to now, durations of 1, 120 and 121, touching bookings on both sides, ending exactly at 24:00, and bad inputs such as NaN, 1.5, `25:00` and empty strings.
+
+**Limitations and assumptions**
+- The contract doesn't say what happens to an unparseable start or `now`. I map it to `invalid_time`.
+- "Start is not after now" means start equal to now is `past_time`.
+- It handles one room, one day and minute precision, with no dates or time zones.
+- T8 is checked with frozen in-memory data, not a real store.
+- The UI has no screenshot review and no accessibility audit; I only added visible focus and labelled inputs.
+- The §6 worksheet and the checker's comparison aren't covered. Copy the Input and Expected columns from the T1–T8 table in §3.5 yourself.
 ```
 
 ### 4.4 Every changed file, decided
@@ -131,14 +159,23 @@ is long):
 
 | File | What the assistant changed | Decision | Why |
 | --- | --- | --- | --- |
-| | | | |
-| | | | |
+| `src/domain/availability.ts` (new) | Pure `checkAvailability`, `parseTime`, `formatTime`, constants, six reason codes. | accept | Rules and order match the contract; touching a booking is allowed; no mutation. Assumption accepted: an unparseable start or now gives `invalid_time`. |
+| `src/domain/fixedData.ts` (new) | Frozen B1 10:00–11:00, B2 14:00–15:00, `DEFAULT_NOW` 09:00. | accept | Same fixed data as §3.1; the freeze helps SC5. |
+| `src/domain/availability.test.ts` (new) | T1–T8, rule order, boundaries, invalid input. | accept | T1–T7 match my §3.5 Input and Expected; T8 checks the data is unchanged. No existing assertion touched. |
+| `src/ui/App.tsx` (new) | Start, duration, current time, "Room is blocked" checkbox, B1 and B2 list, button. | modify | `inputMode="numeric"` on the two time fields can hide the colon on phones; I removed it from those fields. It replaces the Week 10/11 page (room filters, Explain availability), which is no longer used. |
+| `src/ui/ResultView.tsx` (new) | Shows title, message and `reasonCode`. | accept | Shows the reason code and the message. For `invalid_time`, `past_time`, `too_long` the title is "Check your input" instead of "Unavailable". |
+| `src/ui/parseDuration.ts` (new) | Converts typed text to a number. | accept | Presentation only; the domain decides validity. |
+| `src/ui/styles.css` (new) | Single-column layout, `max-width: 34rem`, focus outline. | accept | ← СВЕРЬ with the narrow screenshot (§4.5). |
+| `src/ui/App.test.tsx`, `src/setupTests.ts` (new) | Five UI tests, jest-dom setup. | accept | Tests only. Needs jsdom and Testing Library installed. |
+| `src/main.tsx` | Imports `./ui/App` and `./ui/styles.css`. | modify | I changed only the two imports in my own file. |
+| `package.json`, `vite.config.ts`, `tsconfig.json` | New scripts, jsdom test setup, strict options. | modify | I merged only the missing dependencies, the `test` block and the `types` entries into my existing files so the old suite still runs. |
+| `package-lock.json`, `index.html`, `README_1.md` | Fresh project files. | reject | They would overwrite my project files; I regenerate the lock with `npm install`. |
 
 ### 4.5 Desktop and narrow screens
 
 <!-- What evidence/code-desktop.png and evidence/code-narrow.png show, and anything you changed so the
      page works at phone width. Write below this line -->
-
+`evidence/code-desktop.png` shows the page at full width with B1 and B2, the form and the result of one check. `evidence/code-narrow.png` shows the same at about 375 px, checked for no sideways scroll, readable labels and a tappable button. I changed: removed `inputMode="numeric"` from the start and current-time fields. 
 ---
 
 ## 5. Task 4 — the low-code build
@@ -147,22 +184,22 @@ is long):
 
 | | |
 | --- | --- |
-| Builder | |
-| Plan (must be a free one: say so) | |
-| Built-in AI used (`no`, or `yes` and for what) | |
-| Export (what is in `lowcode/`) | |
+| Builder | Budibase, self-hosted in Docker on my computer (app `smart-campus-lowcode`) |
+| Plan (must be a free one: say so) | Free: self-hosted, no paid plan used (the "Upgrade for support" item is not used) |
+| Built-in AI used (`no`, or `yes` and for what) | no |
+| Export (what is in `lowcode/`) | 'bookings-table.png', 'budibase-T1.png', 'budibase-T2.png', 'budibase-T3.png' |
 
 ### 5.2 The configuration
 
 | | |
 | --- | --- |
-| Start-time control | |
-| Duration control | |
-| Room-status control | |
-| Current-time control | |
-| Bookings data (where B1 and B2 live) | |
-| Availability workflow (the rules, in order) | |
-| Expressions or scripts (paste each one) | |
+| Start-time control | Text field "Start value(HH:MM)" (`New Text Field`) |
+| Duration control | Text field "Duration(minutes)" (`New Text Field 2`) |
+| Room-status control | Checkbox "Room is blocked" (`New Checkbox`) |
+| Current-time control | Text field "Current time(HH:MM)" (`New Text Field 3`), the value 09:00 is typed in |
+| Bookings data (where B1 and B2 live) | Budibase table `bookings` (Budibase DB), columns `bid`, `start`, `end`: B1 10:00–11:00, B2 14:00–15:00 |
+| Availability workflow (the rules, in order) | 1 `invalid_time` (start or now is not HH:MM, duration is not a whole number ≥ 1, or end after 24:00); 2 `past_time` (start ≤ now); 3 `too_long` (duration > 120); 4 `room_blocked`; 5 `overlap` (start < booking end and end > booking start, touching is allowed); 6 `available`. The first match wins. Button "Check availability" runs it; `New Text` and `New Text 2` show the decision and the message with the code. |
+| Expressions or scripts (paste each one) | Three scripts: button `Update state` (key `result`), `New Text`, `New Text 2`. |
 
 ### 5.3 What the builder cannot implement
 
@@ -171,12 +208,12 @@ One row per requirement it could not meet, and what you did instead. If it met t
 
 | Requirement | What I did instead |
 | --- | --- |
-| | |
+| Reading B1 and B2 from the table inside the formula | Wrote B1 and B2 into the formula (Data provider did not work for me). |
 
 ### 5.4 Incomplete, mocked or simulated
 
 <!-- Name every part of the low-code build that is not real. "None" only if true. Write below this line -->
-
+B1 and B2 are written inside the formula, not read from the table `bookings`. The decision, the reason code and the message are computed by Budibase on each click; no result was typed in by hand.
 ---
 
 ## 6. Task 5 — the identical tests
@@ -186,14 +223,14 @@ One row per requirement it could not meet, and what you did instead. If it met t
 
 | ID | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| T1 | | | | | | |
-| T2 | | | | | | |
-| T3 | | | | | | |
-| T4 | | | | | | |
-| T5 | | | | | | |
-| T6 | | | | | | |
-| T7 | | | | | | |
-| T8 | | | | | | |
+| T1 | 11:30, 60 min | Available · `available` | Available · `available` | PASS | Available · `available` (Room A-101 is available.) | PASS |
+| T2 | 10:30, 60 min | Unavailable · `overlap` | Unavailable · `overlap` | PASS | Overlaps the booking 10:00-11:00. (reasonCode: overlap) | PASS |
+| T3 | 11:30, 60 min, blocked = yes | Unavailable · `room_blocked` | Unavailable · `room_blocked` | PASS | Room A-101 is blocked. (reasonCode: room_blocked) | PASS |
+| T4 | 11:30, 0 min | validation error · `invalid_time` | `invalid_time` | PASS | Enter a duration from 1 to 120 minutes. (reasonCode: invalid_time) | PASS |
+| T5 | 11:30, 121 min | validation error · `too_long` | `too_long` | PASS | A booking can last at most 120 minutes. (reasonCode: too_long) | PASS |
+| T6 | 08:00, 30 min | validation error · `past_time` | `past_time` | PASS | Choose a start time later than now. (reasonCode: past_time) | PASS |
+| T7 | 13:00, 60 min | Available · `available` | Available · `available` | PASS | Room A-101 is available. (reasonCode: available)| PASS |
+| T8 | run T1–T7, then look at the bookings | still exactly B1 and B2 · `unchanged` | B1 and B2 unchanged | PASS | unchanged | PASS |
 
 ---
 
