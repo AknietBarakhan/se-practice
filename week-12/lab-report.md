@@ -242,25 +242,25 @@ Whole minutes, timed as you went.
 
 | Phase | Code-based | Low-code |
 | --- | --- | --- |
-| Setup | | |
-| Implementation | | |
-| Debugging | | |
-| Testing | | |
+| Setup | | ~5 minutes |
+| Implementation | ~2 minutes | ~15-20 minutes |
+| Debugging | ~15 minutes | ~10 minutes|
+| Testing | ~2 minutes | ~5 minutes |
 
 ### 7.2 Results
 
 | | Code-based | Low-code |
 | --- | --- | --- |
-| Acceptance tests passed (`N/8`, as in §6) | | |
-| Unresolved defects (a number) | | |
+| Acceptance tests passed (`N/8`, as in §6) | 8/8 | 8/8 |
+| Unresolved defects (a number) | 1 | 0 |
 
 ### 7.3 Review, export and version control
 
 | | Code-based | Low-code |
 | --- | --- | --- |
-| How a change is reviewed | | |
-| How it is exported | | |
-| How it is version-controlled | | |
+| How a change is reviewed | `git diff` of text files, then `npx vitest run` | Opening each component's binding in the builder and re-running the cases in Preview; no diff |
+| How it is exported | The project folder itself (`app/`, source files) | Screenshots in `lowcode/` |
+| How it is version-controlled | Git commits of `app/src` | Only the screenshots and the pasted scripts are in Git; the app lives in the Docker data folder |
 
 ### 7.4 Measured or impression
 
@@ -268,8 +268,8 @@ Whole minutes, timed as you went.
 
 | Statement | Kind |
 | --- | --- |
-| | |
-| | |
+| The code-based build passes 129 of 129 automated tests, including T1–T8 (36 domain tests). | measured |
+| The builder was easier to start but harder to reuse and review than the code. | impression |
 
 ---
 
@@ -279,14 +279,14 @@ Whole minutes, timed as you went.
 
 | Area | What I inspected or tried | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- | --- |
-| Input validation and output handling | | | | |
-| Permissions and public sharing | | | | |
-| Secrets | | | | |
-| Connector access | | | | |
-| Dependency and platform updates (SCA) | | | | |
-| Safe manual runtime checks (DAST) | | | | |
+| Input validation and output handling | Typed `abc`, `-5` and `<img src=x onerror=alert(1)>` as the duration and as the start time into my own running builds. | ok | ok | Code: React renders text, no `innerHTML`; the message strings are fixed and do not echo input. Both give `invalid_time`. |
+| Permissions and public sharing | Checked who can open the app. | ok | ok | Code runs only on localhost. Budibase is self-hosted on my computer, the app was only used in Preview, not published |
+| Secrets | Searched `app/src` and the builder screens for keys and tokens. | ok | ok | `grep -rniE "key|token|secret" src` |
+| Connector access | Listed the data sources. | n/a | ok | Code: no data source, data is in a frozen file. Budibase: only the internal Budibase DB, and the formula does not read it |
+| Dependency and platform updates (SCA) | Ran `npm audit` in `week-12/app`. | ok | n/a | Low-code: the platform is the Docker image `budibase/budibase:latest`; I am the one who updates it; n/a means I did not audit the image |
+| Safe manual runtime checks (DAST) | The same hostile inputs, plus an empty field, in the browser. | ok | ok | 'Available · `available` (Room A-101 is available.)', 'Overlaps the booking 10:00-11:00. (reasonCode: overlap)', 'Room A-101 is blocked. (reasonCode: room_blocked)' |
 
-**Only my own builds and my own account were tested:** yes / no
+**Only my own builds and my own account were tested:** yes 
 
 ---
 
