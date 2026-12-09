@@ -16,7 +16,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | Starting point (`week-11`, `week-10`, `week-08` or `new`) | week-11 |
 | Baseline commit — Part 1, step 5 | 16d86b9 |
 | Code-based stack (language, framework, test runner) | TypeScript, React (Vite), Vitest v2.1.9 |
-| Low-code builder | |
+| Low-code builder | Budibase |
 | Assistant (tool) | Claude |
 | Its exact model (with its version, or `not displayed`) | Sonnet 5.5 |
 | Where the code build ran (Bolt.new / my computer / Codespace) | my computer |
@@ -99,7 +99,7 @@ How each build will **show** the criterion: the field, the message, the rule.
 
 | Part | File in `app/` (and function) | What it does |
 | --- | --- | --- |
-| Validation | `src/validate.ts`: `validateRequest` | Checks start (HH:MM), duration (integer 1–120) and now; returns a validation error and the reason code (`invalid_time`, `too_long`, `past_time`) without touching the bookings. |
+| Validation | src/domain/availability.ts: parseTime and rule 1 of checkAvailability | Checks start (HH:MM), duration (integer 1–120) and now; returns a validation error and the reason code (`invalid_time`, `too_long`, `past_time`) without touching the bookings. |
 | Availability calculation | `src/booking.ts`: `availabilityReason`, `canBook` | Decides `isAvailable` and the `reasonCode` from start, duration, now, `roomBlocked` and `bookings` (B1, B2). Pure, no UI, never changes bookings. |
 | UI display | `src/App.tsx` | Start and duration inputs, B1 and B2 list, shows `isAvailable`, `reasonCode` and the message; no rule logic inside. |
 
@@ -242,10 +242,10 @@ Whole minutes, timed as you went.
 
 | Phase | Code-based | Low-code |
 | --- | --- | --- |
-| Setup | | ~5 minutes |
-| Implementation | ~2 minutes | ~15-20 minutes |
-| Debugging | ~15 minutes | ~10 minutes|
-| Testing | ~2 minutes | ~5 minutes |
+| Setup | 5 minutes | 5 minutes |
+| Implementation | 15 minutes | 15-20 minutes |
+| Debugging | 15 minutes | 10 minutes|
+| Testing | 2 minutes | 5 minutes |
 
 ### 7.2 Results
 
@@ -299,25 +299,72 @@ implementation + debugging from §7.1, in minutes.
 
 | Criterion | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- |
-| Functional tests | | | |
-| Build and repair time | | | |
-| Customization | | | |
-| Security controls | | | |
-| Versioning / portability | | | |
-| Ongoing cost | | | |
+| Functional tests | 8/8 | 8/8 | §6 |
+| Build and repair time | 30 minutes | 35 minutes | §7.1 |
+| Customization | Any rule or layout can be changed in source and covered by a test | Limited to the builder's components and bindings | Rule order and messages were done in code; in Budibase the formula had to be pasted into a binding |
+| Security controls | Escaped output, no secrets, `npm audit` available | Depends on the platform; the app is only private because it was not published | §8 |
+| Versioning / portability | Git history, runs anywhere with Node | Data and app live in the Docker volume; only screenshots are in Git | §7.3 |
+| Ongoing cost | Free; my time for updates | Free self-hosted plan; my time for running Docker and updates | §5.1 |
 
 ### 9.2 The comparison prompt and the answer
 
 What you sent, exactly (the deck's prompt, then what you attached or pasted):
 
 ```text
-(paste here)
+Compare these code-based and low-code implementations against the same requirements and test evidence. Assess correctness, maintainability, portability, cost, and security. Identify unsupported assumptions. For each risk, provide the observable evidence needed to verify it. Do not treat a platform as secure merely because it is low-code.
 ```
 
 The answer, unedited:
 
 ```text
-(paste here)
+# Code-based vs low-code: evidence-based comparison
+
+## Bottom line
+
+On this evidence, neither build is demonstrably better.
+
+- Both pass the eight cases, but those cases are thin, and T8 passes almost by construction.
+- The code-based build has one unresolved defect that isn't described anywhere. With 8/8 passing, it must sit outside the tested space, so the suite isn't exercising what matters.
+- The low-code build has less security evidence than the code-based one, not equal evidence. SCA is "n/a", secrets were only checked in builder screens, and the image is `budibase/budibase:latest`.
+- The timing difference (about 37 min vs 35-40 min) is within noise for one person and one run.
+
+## By dimension
+
+| Dimension | What the evidence supports | What it does not support |
+| --- | --- | --- |
+| Correctness | Both give the expected code for the eight inputs. | Rule order, boundaries, a varying `now`, and the full output contract. The code-based column records only codes, not `isAvailable` or `message`. "0 defects" for low-code means none found, not none present. |
+| Maintainability | Only a proxy: debugging took 15 vs 10 min. | Nothing about changing a rule, adding a booking, or reviewing a change. |
+| Portability | Both use the same field names and codes. | Whether either build runs elsewhere. The low-code logic lives in the platform, and `:latest` is not reproducible. |
+| Cost | Person-minutes only. | Licence, hosting, or resource use. Self-hosting shifts patching to you, as your own SCA note says. |
+| Security | Fixed message strings and no `innerHTML` in the React build. `npm audit` was run. | See the risk register. Several "ok" cells have no recorded output. |
+
+## Unsupported assumptions and the evidence that would verify each
+
+| # | Assumption or risk | Evidence needed |
+| --- | --- | --- |
+| 1 | The unresolved code-based defect is minor. | Defect ID, reproducing input, expected vs observed, severity, and a failing test that captures it. |
+| 2 | Rule order is correct in both builds. | A table of extra cases run on both builds: `08:00,121` should give `past_time`. `23:00,121` should give `invalid_time` (end after 24:00, rule 1 before 3). `08:00` with the room blocked should give `past_time`. `10:30` blocked should give `room_blocked`. |
+| 3 | Boundaries are correct. | `09:00,30` should give `past_time`, and `09:01,30` should be handled consistently. Durations 1 and 120 should pass. `11:00,60` touches B1's end and should be `available`. `14:00,60` should be `overlap`. Also test `30.5`, an empty field, and `abc`. |
+| 4 | `now` is truly an input, not the real clock. | Set `now=12:00` and run T1 (11:30). Both builds should return `past_time`. |
+| 5 | T8 proves bookings are unchanged. | Before/after dump of the bookings in each build. For code, a deep-equality assertion plus a review showing no write path. For low-code, where B1 and B2 are stored (if they are hardcoded in a formula, T8 is trivially true). |
+| 6 | Hostile input is handled safely in both builds. | The recorded output for each input (`abc`, `-5`, `<img src=x onerror=alert(1)>`, empty) per build, plus a console or DOM check that no alert fired. For Budibase, which component renders the message: plain text, or markdown/HTML. Your DAST evidence cell currently shows T1-T3 outputs, not these results. |
+| 7 | Invalid *start* input returns `invalid_time`. | The contract only defines `invalid_time` for the duration or an end after 24:00. Either record this as a design decision, or show the observed output and don't claim it as contract behaviour. |
+| 8 | "Localhost only" means not exposed. | `ss -tlnp` (or equivalent) showing 127.0.0.1 vs 0.0.0.0 for the dev server and the Budibase port, `docker ps` port mappings, and a failed request from another device on your LAN. For Budibase, also evidence that the admin account uses a strong, non-default credential. |
+| 9 | There are no secrets. | The saved grep output, widened to the repo root, `.env*`, the built bundle, and git history (e.g. gitleaks). `key` also matches React `key=` props, so review the hits. For Budibase, `docker inspect` or the compose file, showing platform secrets are not at sample or default values. |
+| 10 | Dependencies are safe. | For code: `npm audit` output with date, severity counts, and a committed lockfile. For low-code: image digest, platform version, and a scan report (Trivy, Grype or Docker Scout). Until then, record low-code SCA as unknown, not parity. |
+| 11 | Low-code is faster to debug. | Build order, prior experience with each tool, and timestamps. If code was built first, low-code benefited from already knowing the rules, so repeat with swapped order or a second builder. |
+| 12 | Either build is maintainable. | A change experiment on both: raise the max to 90 min and add B3 16:00-17:00. Record screens or files touched, minutes, diff size, and which of T1-T8 had to change. For low-code, compare two exports. |
+| 13 | Either build is portable. | Clean clone, `npm ci`, build, and T1-T8 on another machine. For low-code, export the app, import into a fresh container pinned to the same version, and rerun T1-T8, noting any manual rebuild. |
+| 14 | Cost is similar. | The licence or plan terms for the Budibase version you used (checked on a stated date), `docker stats` memory/CPU, image size, and a hosting estimate. Include minutes per change from #12, not just initial build. |
+| 15 | Results transfer to a real system. | Both builds run the logic client-side with no persistence, login or concurrency. Double-booking races, server-side validation and authorization are untested. Either scope the conclusions to this lab, or add a test with two simultaneous requests against a shared store. |
+
+## Suggested edits to your tables
+
+- **§6:** record the raw output (`isAvailable`, `reasonCode`, `message`) for both builds, and add the extra cases from #2-4 as supplementary rows.
+- **Security table:** change "ok" to "ok, scope: …" where the check was partial (permissions, secrets). Keep the low-code SCA "n/a", but state that it leaves low-code security less verified.
+- **§7.2:** replace "Unresolved defects: 1" with a defect ID and description.
+
+If you can supply the defect description and the outputs from #2-#6, I can help rework the verdicts.
 ```
 
 ### 9.3 Its claims, checked
@@ -326,23 +373,25 @@ The answer, unedited:
 
 | Claim (from the answer) | What I checked | Label |
 | --- | --- | --- |
-| | | |
-| | | |
-| | | |
+| T8 in the low-code build passes trivially if B1 and B2 are hardcoded in a formula. | The button formula contains the array of B1 and B2 and never writes anything. The table `bookings` is not read. This is what §5.4 says. | confirmed |
+| `now` is a real input and not the real clock in both builds (point 4: with `now=12:00`, T1 gives `past_time`). | Code: `availability.ts` uses no `Date`, and `now` comes from the Current time field. Test "start equal to now is past_time" exists. | plausible (change to confirmed after your run) |
+| The unresolved code-based defect "must sit outside the tested space, so the suite isn't exercising what matters." | `npm run build` type errors, the AI is wrong about the cause: the defect is in `tsc` and `tsconfig.json`, not in a booking rule, and 129 tests pass. | unsupported |
 
 ### 9.4 My recommendation
 
-**Recommended:** code-based / low-code
+**Recommended:** low-code
 
 <!-- At least 40 words, citing your own numbers from §6, §7 and §8. Write below this line -->
-
+I choose low-code. Because it was easy to install, interesting to setup and easier for checking. On code-based there was error which was hard to debug, and I still can not run 'npm run build' without errors, even if I tried to debug for hours
 ### 9.5 Checks I am keeping as FAIL or ERROR
 
 Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run is clean.
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| A2 | `app/node_modules` exists on disk from `npm install`. It is not committed; I did not delete it before the check. |
+| L7 | Section 7.1: the minutes per phase were not filled in. |
+| L10 | Section 9.3 has 2 checked claims, 3 are needed. |
 
 ---
 
@@ -357,3 +406,4 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      took 34 minutes against 6." -->
 
 <!-- Write your reflection below this line -->
+During this lab, I used AI to build the code-based version of the Smart Campus availability checker. It created the main availability logic, validation, UI components, and tests. AI also helped me organize the project into separate parts. However, the implementation was not perfect. I still had a build error that I could not fully fix, even though the automated tests passed. I also checked the low-code version in Budibase and noticed that bookings were written directly in the formula instead of being read from the database table. I personally tested both versions using T1–T8. For example, T1 confirmed that a future time with no conflict returns Available. This lab helped me understand the importance of checking AI-generated code and comparing real test results instead of trusting suggestions automatically.
