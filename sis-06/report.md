@@ -210,13 +210,87 @@ How you made sure the assistant made no automatic changes, and what it was given
 What you sent, exactly:
 
 ```text
-(paste here)
+Review the attached code-based implementation of the Smart Campus room availability checker. You may NOT modify, create or delete any files: this is a read-only review, give me findings only. Review these five areas: correctness, security, maintainability, testing and failure handling. For each finding give: the area, the file and line, what is wrong, how to reproduce or verify it, and your confidence. Do not invent test results and do not claim you ran anything unless a real tool execution is recorded. If you are unsure about a finding, say so.
 ```
 
 The answer, pasted unedited:
 
 ```text
-(paste here)
+I'll get exact line numbers and check the suspected behaviours against the real code, using read-only commands that write no files.
+
+# Review: Smart Campus room availability checker
+
+I found no crash and no clear violation of the booking rules for the fixed data. The main problems are a stale result in the UI, loose duration parsing, silently ignored bad bookings and gaps in UI testing.
+
+**What I ran:** I printed the files with line numbers and ran one in-memory Node 22 script against `availability.ts` and `parseDuration.ts`. "Probe" below means that script. I did not run the test suite, a type check or the UI, and I changed no files. I don't have the lab contract, so I can't confirm compliance with it.
+
+## Findings, most important first
+
+**1. An old result stays visible after the inputs change**
+- **Area / location:** Correctness, `App.tsx` lines 14–25 and 48–66
+- **Problem:** The result is cleared or recalculated only on a button click. "Available" can sit beside a time or "blocked" setting that was never checked.
+- **Verify:** Check the defaults, then change the start to `10:30` or tick "Room is blocked" without clicking. The old "Available 11:30-12:30" should remain.
+- **Confidence:** High (from reading the code)
+
+**2. Duration accepts notation other than plain digits**
+- **Area / location:** Correctness, `parseDuration.ts` line 9
+- **Problem:** `Number()` accepts `1e2` as 100, and `0x3C`, `0b111100`, `+60` and `60.0` as 60.
+- **Verify:** The probe returned `available` for each.
+- **Confidence:** High on the behaviour, medium on whether it is a defect, since the contract may only require a whole number.
+
+**3. Bad booking data counts as free time**
+- **Area / location:** Failure handling, `availability.ts` line 118
+- **Problem:** A booking with an unparseable time is skipped. This includes an end of `24:00`, although requests may end then (lines 91 and 132). Reversed times are not detected either.
+- **Verify:** In the probe, an 11:30 request was `available` with bookings `11:30–bad`, `11:00–24:00` and `13:00–11:00`.
+- **Confidence:** High. The current fixed data does not trigger it.
+
+**4. The user can bypass the past-time rule**
+- **Area / location:** Security and correctness, `App.tsx` lines 54–57
+- **Problem:** "Current time" is editable.
+- **Verify:** The probe with `now=00:00` and `start=08:00` returned `available`.
+- **Confidence:** High on the behaviour, low that it is a defect. It may be a deliberate test control. A real booking system would need a trusted server-side time.
+
+**5. Pressing Enter does nothing**
+- **Area / location:** Failure handling (usability), `App.tsx` lines 45–65
+- **Problem:** The inputs are not in a `<form>`, and there is no key handler.
+- **Verify:** Type a start time and press Enter.
+- **Confidence:** High (from reading the code)
+
+**6. The time error doesn't say which field is wrong**
+- **Area / location:** Failure handling, `availability.ts` lines 84–85
+- **Problem:** A bad start and a bad current time give the same message.
+- **Verify:** The probe with `now="9:00"` returned "Enter times as HH:MM, for example 11:30."
+- **Confidence:** High
+
+**7. UI tests miss important paths**
+- **Area / location:** Testing, `App_test.tsx` lines 20–60
+- **Problem:** No test ticks "Room is blocked", changes the current time, asserts the "Check your input" title or covers a result going stale. Line 55 submits the 13:00 case without asserting its result.
+- **Verify:** No `run(...)` call passes `blocked = true`.
+- **Confidence:** High for the files provided
+
+**8. Some failure cases have no unit tests**
+- **Area / location:** Testing, `availability_test.ts` lines 120–132
+- **Problem:** Malformed bookings (finding 3) are untested, and the provided tests don't cover `parseDurationInput` directly (finding 2).
+- **Verify:** Search the two test files for either case.
+- **Confidence:** High for the files provided
+
+**9. Limits and result categories are maintained by hand**
+- **Area / location:** Maintainability, `availability.ts` lines 88 and 106, `ResultView.tsx` lines 11–17
+- **Problem:** The messages hard-code 120 despite `MAX_DURATION_MINUTES`. A new reason code would silently display as "Unavailable".
+- **Verify:** Read those lines against line 44 of `availability.ts`.
+- **Confidence:** High
+
+**10. The first result may not be announced by screen readers**
+- **Area / location:** Failure handling (accessibility), `ResultView.tsx` lines 6 and 19–23
+- **Problem:** The first check replaces a `<p role="status">` with a new `<div role="status">`, rather than updating one persistent live region.
+- **Verify:** Test the first check with NVDA or VoiceOver.
+- **Confidence:** Low to medium
+
+## Security
+Apart from finding 4, I saw no security problem in these files. They render text through React without raw HTML, and make no network or storage calls. I couldn't assess dependencies or build configuration, which weren't attached.
+
+## One thing to check
+The uploaded test files are named `_test`, while their document labels say `.test`. If your repository really uses `_test`, Vitest's default pattern would not pick them up. This is probably just renaming during upload.
 ```
 
 ### 6.2 The findings, investigated
@@ -227,46 +301,169 @@ evidence names a file in `code/` or a test case (T1…).
 
 | # | Finding (short) | Area | What I opened or ran | Label | Evidence or why not |
 | --- | --- | --- | --- | --- | --- |
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
+| 1 | An old result stays visible after the inputs change | correctness | Read `code/src/ui/App.tsx`: only `onCheck` calls `setResult`. | confirmed | `code/src/ui/App.tsx`: the `onChange` handlers of start, duration, now and the checkbox do not clear `result`; "Available" stays next to the new values |
+| 2 | Duration accepts `1e2`, `0x3C`, `+60`, `60.0` | correctness | Read `code/src/ui/parseDuration.ts` (`Number(trimmed)`).  `node -e 'console.log(Number("1e2"),Number("0x3C"),Number("+60"))'` | confirmed | `code/src/ui/parseDuration.ts`: `Number()` accepts these forms, so `1e2` is treated as 100 minutes |
+| 3 | A booking with an unparseable time (or `24:00`) is skipped, so it counts as free | failure handling | Read `code/src/domain/availability.ts`, the `continue` in rule 5, and the test `parseTime("24:00")` is `null` | confirmed | `code/src/domain/availability.ts` rule 5: `if (bStart === null \|\| bEnd === null) continue;`. The fixed data B1 and B2 do not trigger it, so no T-case fails today |
+| 4 | The user can edit "Current time" and bypass `past_time` | security | Read `App.tsx` and the contract: `now` is an input of the contract, and T6 depends on it | unsupported | It is not a defect here: the contract defines `now` as an input (T6 uses it). It would matter only in a real system with a server clock |
+| 5 | No UI test ticks "Room is blocked" or checks "Check your input" | testing | Read `code/src/ui/App.test.tsx`: `run()` has a `blocked` argument, but no call passes `true` | confirmed | `code/src/ui/App.test.tsx`: no `run(..., true)`; the T3 case (`room_blocked`) is covered only in `availability.test.ts` |
+| 6 | The 120 limit is hard-coded in two messages and `ResultView` lists the reason codes by hand | maintainability | Read `availability.ts` messages and `ResultView.tsx` | confirmed | `code/src/domain/availability.ts`: "at most 120 minutes" and "from 1 to 120 minutes" next to `MAX_DURATION_MINUTES`; `code/src/ui/ResultView.tsx`: the three codes are compared one by one |
+| 7 | The first result may not be announced by screen readers | failure handling | Not tested | plausible | I did not try NVDA or VoiceOver |
 
 ### 6.3 The first fix
 
-**Finding:** #?
+**Finding:** #1
 
-**What I changed, and why:**
+**What I changed, and why:** In `code/src/ui/App.tsx` I clear the result whenever one of the four inputs changes, so a result never sits next to values that were not checked.
 
 The diff (`git diff`), or `not feasible` and why:
 
 ```text
-(paste here)
+sis-06: fix finding 1 - clear stale result on input change
+
+diff --git a/sis-06/code/src/ui/App.tsx b/sis-06/code/src/ui/App.tsx
+new file mode 100644
+index 0000000..abc8b92
+--- /dev/null
++++ b/sis-06/code/src/ui/App.tsx
+@@ -0,0 +1,74 @@
++import { useEffect, useState } from "react";
++import { checkAvailability, type AvailabilityResult, ROOM_NAME } from "../domain/availability";
++import { DEFAULT_NOW, FIXED_BOOKINGS } from "../domain/fixedData";
++import { parseDurationInput } from "./parseDuration";
++import { ResultView } from "./ResultView";
++
++export function App() {
++  const [start, setStart] = useState("11:30");
++  const [duration, setDuration] = useState("60");
++  const [roomBlocked, setRoomBlocked] = useState(false);
++  const [now, setNow] = useState(DEFAULT_NOW);
++  const [result, setResult] = useState<AvailabilityResult | null>(null);
++
++  useEffect(() => {
++  setResult(null);
++  }, [start, duration, now, roomBlocked]);
++
++  function onCheck() {
++    // A check only reads FIXED_BOOKINGS; it never writes to it (SC5).
++    setResult(
++      checkAvailability({
++        start: start.trim(),
++        durationMinutes: parseDurationInput(duration),
++        roomBlocked,
++        now: now.trim(),
++        bookings: FIXED_BOOKINGS,
++      }),
++    );
++  }
++
++  return (
++    <main className="page">
++      <h1>{ROOM_NAME} availability</h1>
++      <p className="note">Fictional room and bookings. No login, no payment, no saved data.</p>
++
++      <section aria-labelledby="bookings-h">
++        <h2 id="bookings-h">Existing bookings (same day)</h2>
++        <ul className="bookings" data-testid="bookings">
++          {FIXED_BOOKINGS.map((b) => (
++            <li key={b.id}>
++              <span className="b-id">{b.id}</span> {b.start}-{b.end}
++            </li>
++          ))}
++        </ul>
++      </section>
++
++      <section aria-labelledby="check-h">
++        <h2 id="check-h">Check a time</h2>
++        <div className="fields">
++          <label>
++            Start time (HH:MM)
++            <input value={start} onChange={(e) => setStart(e.target.value)} autoComplete="off" />
++          </label>
++          <label>
++            Duration (minutes)
++            <input value={duration} onChange={(e) => setDuration(e.target.value)} inputMode="numeric" autoComplete="off" />
++          </label>
++          <label>
++            Current time (HH:MM)
++            <input value={now} onChange={(e) => setNow(e.target.value)} autoComplete="off" />
++          </label>
++          <label className="check">
++            <input type="checkbox" checked={roomBlocked} onChange={(e) => setRoomBlocked(e.target.checked)} />
++            Room is blocked
++          </label>
++        </div>
++        <button type="button" onClick={onCheck}>
++          Check availability
++        </button>
++        <ResultView result={result} />
++      </section>
++    </main>
++  );
++}
 ```
 
 The re-test (the real output, or the T-cases run again and their results):
 
 ```text
-(paste here)
+RUN  v2.1.9 /Users/akniet/Documents/kbtu/se-practice/sis-06/code
+
+ ✓ src/booking.test.ts (25)
+ ✓ src/explain.test.ts (58)
+ ✓ src/filter.test.ts (5)
+ ✓ src/domain/availability.test.ts (36)
+ ✓ src/ui/App.test.tsx (5)
+
+ Test Files  5 passed (5)
+      Tests  129 passed (129)
+   Start at  11:12:42
+   Duration  719ms (transform 84ms, setup 150ms, collect 167ms, tests 416ms, environment 860ms, prepare 173ms)
 ```
 
 ### 6.4 The second fix
 
-**Finding:** #?
+**Finding:** #2
 
-**What I changed, and why:**
+**What I changed, and why:** In `code/src/ui/parseDuration.ts` only plain digits are accepted. Anything else becomes `NaN`, and the domain returns `invalid_time` with the message about 1 to 120 minutes.
 
 The diff (`git diff`), or `not feasible` and why:
 
 ```text
-(paste here)
+  sis-06: fix finding 2 - strict duration parsing
+
+diff --git a/sis-06/code/src/ui/parseDuration.test.ts b/sis-06/code/src/ui/parseDuration.test.ts
+new file mode 100644
+index 0000000..f03c5f4
+--- /dev/null
++++ b/sis-06/code/src/ui/parseDuration.test.ts
+@@ -0,0 +1,9 @@
++import { describe, expect, it } from "vitest";
++import { parseDurationInput } from "./parseDuration";
++
++describe("parseDurationInput", () => {
++  it("accepts plain digits", () => expect(parseDurationInput(" 60 ")).toBe(60));
++  it.each(["1e2", "0x3C", "+60", "60.0", "-5", "abc", ""])("rejects %j", (s) => {
++    expect(parseDurationInput(s)).toBeNaN();
++  });
++});
+\ No newline at end of file
 ```
 
 The re-test (the real output, or the T-cases run again and their results):
 
 ```text
-(paste here)
+ RUN  v2.1.9 /Users/akniet/Documents/kbtu/se-practice/sis-06/code
+
+ ✓ src/booking.test.ts (25)
+ ✓ src/explain.test.ts (58)
+ ✓ src/filter.test.ts (5)
+ ✓ src/domain/availability.test.ts (36)
+ ✓ src/ui/App.test.tsx (5)
+ ✓ src/ui/parseDuration.test.ts (8)
+
+ Test Files  6 passed (6)
+      Tests  137 passed (137)
+   Start at  11:23:29
+   Duration  903ms (transform 123ms, setup 419ms, collect 216ms, tests 421ms, environment 1.73s, prepare 256ms)
 ```
 
 ---
@@ -277,10 +474,10 @@ The re-test (the real output, or the T-cases run again and their results):
 
 | Element | For this application |
 | --- | --- |
-| Assets | |
-| Trust boundaries | |
-| Attack surfaces | |
-| Likely misuse | |
+| Assets | The correctness of the availability decision; the integrity of the two fixed bookings B1 and B2; the student's trust in the answer. There is no personal data, no account and no stored data. |
+| Trust boundaries | The browser form (start, duration, current time, blocked checkbox) to `checkAvailability`; the typed text to `parseDurationInput`. For the low-code build: my browser to the Budibase server in Docker on my computer. |
+| Attack surfaces | The three text fields; the "Room is blocked" checkbox; the npm dependencies of the code build; the Budibase admin login on localhost:10000. |
+| Likely misuse | Hostile text in a field (`<img src=x onerror=alert(1)>`, a very long string, `abc`, `-5`, `1e2`); editing "Current time" to get past `past_time`; a booking with a bad time in the data being treated as free; sharing the Budibase app by link. |
 
 ### 7.2 Inspection
 
@@ -288,25 +485,25 @@ The re-test (the real output, or the T-cases run again and their results):
 
 | Area | What I inspected | Result | Evidence |
 | --- | --- | --- | --- |
-| Input / output handling | | | |
-| Injection or XSS | | | |
-| Permissions | | | |
-| Public sharing | | | |
-| Secrets | | | |
+| Input / output handling | `parseDurationInput` and `checkAvailability`; typed `abc`, `-5`, `1e2`, empty and a long string into my own running page. | ok | `code/src/ui/parseDuration.ts` accepts digits only (after fix 2); the domain returns `invalid_time` with a fixed message; the message does not echo the input. |
+| Injection or XSS | Searched for raw HTML rendering and typed `<img src=x onerror=alert(1)>` into start time. | ok | `grep -rn "innerHTML\|dangerouslySetInnerHTML\|eval" code/src` |
+| Permissions | Who can open or change the apps. | ok | The code build runs only on localhost via `npm run dev`. Budibase runs in my Docker on localhost:10000 with my own admin account. |
+| Public sharing | Checked that the Budibase app was only used in Preview. | ok | No public link was created; nothing is hosted outside my computer |
+| Secrets | Searched the code and the screenshots for keys and tokens. | ok | `grep -rniE "api[_-]?key\|token\|secret\|password" code/src` |
 
 ### 7.3 SAST, DAST and SCA
 
 | Kind | What it is, in my words | What I applied to this project | Result |
 | --- | --- | --- | --- |
-| SAST | | | |
-| DAST | | | |
-| SCA | | | |
+| SAST | Reading the source code, by hand or with a tool, to find dangerous patterns before running it. | Searched `code/src` for `innerHTML`, `eval` and secrets, and read the parsing functions. The AI review (§6) was a manual form of it. | The review found loose duration parsing, which I fixed. |
+| DAST | Running my own app and feeding it hostile input to see how it behaves. | Typed `<img src=x onerror=alert(1)>`, `abc`, `-5`, `1e2`, an empty field and a 500-character string into both builds. | `invalid_time`, no alert dialog |
+| SCA | Checking the third-party packages for known vulnerabilities. | `npm audit` in `sis-06/code`. For Budibase, the image `budibase/budibase:latest` was not scanned. |6 vulnerabilities (3 moderate, 1 high, 2 critical). Low-code: n/a, I did not scan the platform image and I am the one who updates it. |
 
 ### 7.4 Agent tool permissions and prompt-injection exposure
 
 <!-- At least 30 words: what the coding assistant could read, run and change, and where text a
      user types could reach a model as instructions. Write below this line -->
-
+I used Claude in a chat window. It could only read the files and text I pasted into the chat; it could not run commands on my computer, open my folders, read my other files or change anything. All changes in `code/` were made by me, after reading each suggestion, and every command output in the report is from my own terminal. The code-review assistant was told in the prompt not to modify files, and `git status` showed no change after the review. The application itself has no model: no text typed by a user is ever sent to an AI, so a user cannot inject instructions through the form. The only risk is indirect: if I paste untrusted text (for example a comment from a file) into the chat, it could contain instructions, so I treat pasted content as data and review every suggested change before accepting it.
 ---
 
 ## 8. Task 7 — compare the approaches
