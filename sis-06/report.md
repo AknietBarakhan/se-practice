@@ -75,16 +75,20 @@ The file in `code/` for each part (add the function name if you like: `code/logi
 
 | Part | File in `code/` | What it does |
 | --- | --- | --- |
-| Input validation | | |
-| Core logic | | |
-| User-facing output | | |
+| Input validation | `src/domain/availability.ts: parseTime and rule 1 of checkAvailability` (and `src/ui/parseDuration.ts: parseDurationInput`) | Rejects a start or now that is not HH:MM, a duration that is not a whole number of at least 1, and an end after 24:00, with the code `invalid_time`. `parseDurationInput` only turns typed text into a number. |
+| Core logic | `src/domain/availability.ts: checkAvailability` (data in `src/domain/fixedData.ts`) | Pure function without React, DOM or clock. Applies the rules in order: `invalid_time`, `past_time`, `too_long`, `room_blocked`, `overlap`, `available`. Never changes the bookings. |
+| User-facing output | `src/ui/App.tsx` and `src/ui/ResultView.tsx` | The form (start, duration, current time, blocked checkbox), the list of B1 and B2, and the result block with the title, the message and the `reasonCode`. |
 
 ### 3.2 Build and run
 
 The commands, exactly as in `code/README.md`:
 
 ```text
-(paste here)
+cd sis-06/code
+npm install
+npm run dev        
+npx vitest run  
+npm run build      
 ```
 
 ### 3.3 Demonstration
@@ -98,9 +102,11 @@ The commands, exactly as in `code/README.md`:
 
 | # | Kind | What | Why |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | prompt | Sent the deck's implementation prompt ("Act as a software engineering assistant. Implement the Smart Campus availability contract in my computer (VS Code, React + TypeScript, Vite, Vitest). Keep all six acceptance criteria unchanged. Use fictional data only. Separate deterministic booking rules from presentation. Explain limitations and provide tests. Do not invent successful test results.") with the contract. | To get the rules, the form and the tests as separate parts. |
+| 2 | edit | Merged the assistant's project into my existing project instead of copying it over: only `src/domain/` and `src/ui/` were taken, and I fixed the `package.json` dependency versions (`@testing-library/jest-dom@^6.4.8`) after an ERESOLVE conflict with Vitest 2.1.9. | Copying the whole project would have overwritten my config and the older tests. |
+| 3 | decision | Touching another booking at its start or end is allowed (not an overlap). | The code and the tests of the starting version agree on it, and the contract uses `start < booking.end && end > booking.start`. |
+| 4 | decision | An unparseable start or now returns `invalid_time`. | The assistant assumed it; no other code fits, and I accepted it and recorded it as an assumption. |
+| 5 | decision | The case tests were written from the contract before either version was built. | So that the suite checks the specification and not what was built. |
 
 ---
 

@@ -1,0 +1,32 @@
+:root {
+  --ink: #1d2a2f;
+  --paper: #f7f8f6;
+  --line: #c9d1cf;
+  --yes: #1f6b45;
+  --yes-bg: #e3f1e9;
+  --no: #8a2d2d;
+  --no-bg: #f6e4e2;
+  --accent: #1d4e6b;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+.page { max-width: 34rem; margin: 0 auto; padding: 2rem 1rem 3rem; }
+h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
+h2 { font-size: 1.05rem; margin: 1.75rem 0 .5rem; }
+.note { margin: 0; color: #4b5b60; }
+.bookings { list-style: none; margin: 0; padding: 0; display: flex; gap: .75rem; flex-wrap: wrap; }
+.bookings li { border: 1px solid var(--line); border-radius: 4px; padding: .25rem .6rem; background: #fff; font-variant-numeric: tabular-nums; }
+.b-id { font-weight: 600; margin-right: .25rem; }
+.fields { display: grid; gap: .75rem; margin-bottom: 1rem; }
+label { display: grid; gap: .25rem; font-weight: 500; }
+label.check { display: flex; gap: .5rem; align-items: center; font-weight: 400; }
+input:not([type="checkbox"]) { font: inherit; padding: .45rem .6rem; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+button { font: inherit; font-weight: 600; padding: .55rem 1rem; border: 0; border-radius: 4px; background: var(--accent); color: #fff; cursor: pointer; }
+:focus-visible { outline: 3px solid #e0a800; outline-offset: 2px; }
+.result { margin-top: 1.25rem; padding: .9rem 1rem; border-radius: 4px; border-left: 6px solid var(--line); background: #fff; }
+.result-yes { border-color: var(--yes); background: var(--yes-bg); }
+.result-no { border-color: var(--no); background: var(--no-bg); }
+.result-title { font-size: 1.15rem; }
+.result-message { margin: .15rem 0; }
+.result-code { margin: 0; font-size: .85rem; color: #4b5b60; }
