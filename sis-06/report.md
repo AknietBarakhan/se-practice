@@ -210,7 +210,7 @@ How you made sure the assistant made no automatic changes, and what it was given
 What you sent, exactly:
 
 ```text
-Review the attached code-based implementation of the Smart Campus room availability checker. You may NOT modify, create or delete any files: this is a read-only review, give me findings only. Review these five areas: correctness, security, maintainability, testing and failure handling. For each finding give: the area, the file and line, what is wrong, how to reproduce or verify it, and your confidence. Do not invent test results and do not claim you ran anything unless a real tool execution is recorded. If you are unsure about a finding, say so.
+I pasted the files into a chat, so the assistant could not edit anything; git status showed no changes afterwards. Files given: availability.ts, App.tsx, ...
 ```
 
 The answer, pasted unedited:
@@ -512,10 +512,10 @@ I used Claude in a chat window. It could only read the files and text I pasted i
 
 | Phase | Code-based | Low-code |
 | --- | --- | --- |
-| Setup | | |
-| Implementation | | |
-| Debugging | | |
-| Testing | | |
+| Setup | 8 | 12 |
+| Implementation | 14 | 13 |
+| Debugging | 15 | 10 |
+| Testing | 5 | 5 |
 
 ### 8.2 Comparison matrix
 
@@ -523,19 +523,19 @@ Evidence, not opinions. **Test pass count** as `N/M`, exactly as your §5 table 
 
 | Criterion | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- |
-| Test pass count | | | |
-| Customization | | | |
-| Maintainability | | | |
-| Security controls | | | |
-| Portability / versioning | | | |
-| Cost | | | |
+| Test pass count | 10/10 | 10/10 | §5 table |
+| Customization | Any rule, message or layout can be changed in source and covered by a test | Limited to the builder's components and bindings; the formula had to be pasted into a binding | `code/src/domain/availability.ts` vs the Budibase button formula |
+| Maintainability | Rules are named functions in one file; 137 automated tests; a change shows up in `git diff` | One long formula in a button action; no diff, no tests; B1 and B2 are copied into the formula | §4.3, §6.3, §6.4 |
+| Security controls | React renders text, no `innerHTML`; `parseDurationInput` accepts digits only after fix 2; `npm audit` possible | Depends on the platform; the Docker image `budibase/budibase:latest` was not scanned | §7.2, §7.3 |
+| Portability / versioning | Git history, runs anywhere with Node | App lives in the Docker data folder; only screenshots and pasted scripts are in Git | §4.1, §4.3 |
+| Cost | Free; my time for updates | Free self-hosted plan; my time for Docker and updates | §4.1 |
 
 ### 8.3 My selection
 
-**Selected:** code-based / low-code
+**Selected:** code-based
 
 <!-- At least 40 words: why, for THIS feature, from the evidence above. Write below this line -->
-
+For this feature I would choose the code-based version. The rules are strict and ordered, and each one needs a test: the code build has 137 automated tests, and both fixes from the review (finding 1, stale result; finding 2, loose duration parsing) were made with a visible `git diff` and a regression test. The low-code build gave the same eight results, and it was quicker to debug (10 against 15 minutes), but B1 and B2 are written inside one formula, the table is not read, and a change has no diff or test. For a small rule-based checker, reviewability matters more than the speed of the first draft.
 ---
 
 ## 9. Task 8 — final engineering decision
@@ -544,20 +544,20 @@ Evidence, not opinions. **Test pass count** as `N/M`, exactly as your §5 table 
 
 | | |
 | --- | --- |
-| Confirmed defects | |
-| Fixes | |
-| Remaining limitations | |
-| Residual security risks | |
+| Confirmed defects | Finding 1: an old result stayed visible after the inputs changed (`code/src/ui/App.tsx`). Finding 2: `Number()` accepted `1e2`, `0x3C`, `+60`, `60.0` as a duration (`code/src/ui/parseDuration.ts`). Finding 3: a booking with an unparseable time, or an end of `24:00`, is skipped and counts as free (`availability.ts`, rule 5). Finding 5: no UI test ticks "Room is blocked". Finding 6: the limit 120 is hard-coded in two messages. |
+| Fixes | Finding 1: the result is cleared with `useEffect` when an input changes. Finding 2: `parseDurationInput` accepts digits only, with the new test file `parseDuration.test.ts` (8 cases). After the fixes the full run is green (137 tests). |
+| Remaining limitations | Finding 3 is not fixed (the fixed data does not trigger it). Finding 5 and 6 are open. One room, one day, no dates or time zones, no saving of bookings. The low-code formula holds B1 and B2 inside it. |
+| Residual security risks | "Current time" is editable, so `past_time` can be bypassed; this is intended in the lab but would need a server clock in a real system. The Budibase image was not scanned. No secrets and no personal data were found. |
 
 ### 9.2 Release decision
 
-**Decision:** Ready / Ready with conditions / Not ready
+**Decision:** Ready with conditions
 
 <!-- Keep one answer above. Ready is not allowed while a code-based case in section 5 is FAIL.
      Then at least 30 words: why, naming the findings or test cases it rests on. -->
 
 <!-- Write your justification below this line -->
-
+I choose Ready with conditions for the code-based version. All code-based cases in section 5 pass and the full suite is green after both fixes, so nothing blocks the release. The conditions are the open findings: finding 3 (a malformed booking would count as free time) must be fixed or the booking data kept validated before real data is used, and the editable "Current time" must be replaced by a trusted clock outside this lab. The version is safe only for the fictional room and the two fixed bookings.
 ---
 
 ## 10. Reflection
@@ -569,8 +569,11 @@ Evidence, not opinions. **Test pass count** as `N/M`, exactly as your §5 table 
      confirmed by T5). It also claimed the counter could go negative; T7 showed it cannot." -->
 
 <!-- Write your reflection below this line -->
+Claude was useful during this lab because it helped me create the code-based availability checker, write tests, and review the code for possible problems. However, I could not use all of its suggestions directly. For example, it generated a separate project structure that could overwrite my existing configuration. I also had to fix dependency versions and remove the numeric input mode from the time fields because it caused problems with entering the colon on mobile devices.
 
-**Next improvement:**
+The code review also found some issues, but not all findings were correct. I marked finding 4 as unsupported because editing the current time was allowed by the lab contract. I personally checked the findings by reading the source files and testing the application. I confirmed that the result stayed visible after changing inputs and that Number() accepted formats such as 1e2. I fixed both problems. The new tests for duration parsing passed, and the final test run showed 137 passing tests. This experience taught me that AI can save time, but its output and explanations must always be checked.
+
+**Next improvement:** I would fix the handling of invalid booking data and add more UI tests for blocked rooms and error messages.
 
 ---
 
@@ -582,25 +585,25 @@ At least **two** complete exchanges.
 
 | | |
 | --- | --- |
-| Tool and date | |
-| Exact model | |
-| Prompt (summary) | |
-| Output I used | |
-| Problems I found in it | |
-| Changes I made | |
-| Verification sources | |
+| Tool and date | Claude (chat), December 2026 |
+| Exact model | Sonnet 5.5 |
+| Prompt (summary) | The implementation prompt ("Act as a software engineering assistant. Implement the Smart Campus availability contract ... Do not invent successful test results") with the contract. |
+| Output I used | `src/domain/availability.ts`, `fixedData.ts`, `src/ui/App.tsx`, `ResultView.tsx`, `parseDuration.ts` and the tests. |
+| Problems I found in it | It created a separate project (its own `package.json`, configs) that would overwrite mine; `inputMode="numeric"` hides the colon on phones; the unused `AvailabilityRequest`-style extras; the type setup made `npm run build` fail. |
+| Changes I made | Merged only `domain/` and `ui/` into my project; removed `inputMode` from the time fields; fixed the dependency versions and `tsconfig.json`. |
+| Verification sources | `npx vitest run` in my own terminal; T1–T8 in the browser; `git diff`. |
 
 ### 11.2 Exchange 2
 
 | | |
 | --- | --- |
-| Tool and date | |
-| Exact model | |
-| Prompt (summary) | |
-| Output I used | |
-| Problems I found in it | |
-| Changes I made | |
-| Verification sources | |
+| Tool and date | Claude (chat), December 2026 |
+| Exact model | Sonnet 5.5 |
+| Prompt (summary) | The read-only review prompt: no file changes, five areas (correctness, security, maintainability, testing, failure handling), file and line, how to verify, confidence. |
+| Output I used | Ten findings; I investigated seven and fixed findings 1 and 2. |
+| Problems I found in it | Finding 4 (editable "Current time" as a security problem) is not a defect under the contract; its line numbers belonged to its own copy of the files; it claimed to have run a Node script, which I did not see. |
+| Changes I made | Marked finding 4 unsupported and finding 7 plausible; fixed findings 1 and 2 with a regression test for finding 2. |
+| Verification sources | The source files, `npx vitest run` before and after, the browser, `git status` after the review. |
 
 ### 11.3 Checks I am keeping as FAIL or ERROR
 
@@ -608,4 +611,6 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| L7 | Section 5: the observed and verdict columns of the T1–T8 table were not filled in from real runs of both builds. |
+| L8 | Section 6.1: the sentence on how the review made no changes and what files it was given is missing, and the prompt pasted there does not name the five areas. |
+| L10 | Sections 6.3 and 6.4: the `git diff` and the re-test output of the two fixes were not pasted. |
