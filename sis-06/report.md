@@ -94,7 +94,7 @@ npm run build
 ### 3.3 Demonstration
 
 <!-- Name the screenshot(s) in evidence/ (code-....png) and say what each shows. Write below this line -->
-
+`evidence/code-desktop.png` shows: the page at full width with B1 and B2, the filled form and one result (for example Available for 11:30, 60 min). `evidence/code-narrow.png` shows: the same page at about 375 px width. Both were taken on my own machine from `npm run dev`.
 ### 3.4 AI prompts, edits and my own decisions
 
 **Kind:** `prompt` (what you asked), `edit` (a substantive change to the AI's output) or `decision`
@@ -116,10 +116,10 @@ npm run build
 
 | | |
 | --- | --- |
-| Platform | |
-| Plan (`free` and its name) | |
-| Built-in AI used? (`no` / `yes`: what it generated) | |
-| Export in `lowcode/` (the file names, or `none`: see `lowcode/README.md`) | |
+| Platform | Budibase, self-hosted in Docker on my computer (app `smart-campus-lowcode`) |
+| Plan (`free` and its name) | free (self-hosted Community, no paid plan used) |
+| Built-in AI used? (`no` / `yes`: what it generated) | no |
+| Export in `lowcode/` (the file names, or `none`: see `lowcode/README.md`) | `lowcode-T1.png`, `lowcode-T2.png`, `lowcode-T3.png` |
 
 ### 4.2 Configuration
 
@@ -127,23 +127,55 @@ How each part of the contract (§2.3) is configured in the builder.
 
 | Part | How I configured it |
 | --- | --- |
-| Inputs | |
-| Rules | |
-| Outputs | |
-| Sample data | |
-| Expressions | |
+| Inputs | Three text fields "Start value(HH:MM)", "Duration(minutes)" and "Current time(HH:MM)" (typed value 09:00), and a checkbox "Room is blocked". |
+| Rules | A button "Check availability" runs the action "Update state" with the key `result`. The formula applies the rules in order, the first match wins: `invalid_time`, `past_time`, `too_long`, `room_blocked`, `overlap` (touching allowed), `available`. |
+| Outputs | Text block `New Text` shows Available, Unavailable or Check your input; text block `New Text 2` shows the message and `(reasonCode: ...)`. Both read the state `result`. |
+| Sample data | B1 10:00–11:00 and B2 14:00–15:00 are written inside the formula. The table `bookings` (Budibase DB, columns `bid`, `start`, `end`) holds the same two rows but the formula does not read it. |
+| Expressions | (с `$("const toMin = (t) => {
+  const m = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(String(t || "").trim());
+  return m ? Number(m[1]) * 60 + Number(m[2]) : null;
+};
+const startRaw = $("[New Text Field].Value");
+const durRaw   = $("[New Text Field 2].Value");
+const nowRaw   = $("[New Text Field 3].Value");
+const blocked  = $("[New Checkbox].Value");
+const rows = [
+  { start: "10:00", end: "11:00" },
+  { start: "14:00", end: "15:00" },
+];
+
+const start = toMin(startRaw), now = toMin(nowRaw);
+const dur = Number(String(durRaw).trim());
+const res = (ok, code, msg) => ({ ok, code, msg });
+
+if (start === null || now === null) return res(false, "invalid_time", "Enter times as HH:MM.");
+if (String(durRaw).trim() === "" || !Number.isInteger(dur) || dur <= 0)
+  return res(false, "invalid_time", "Enter a duration from 1 to 120 minutes.");
+const end = start + dur;
+if (end > 1440) return res(false, "invalid_time", "The booking must end by 24:00.");
+if (start <= now) return res(false, "past_time", "Choose a start time later than now.");
+if (dur > 120) return res(false, "too_long", "A booking can last at most 120 minutes.");
+if (blocked) return res(false, "room_blocked", "Room A-101 is blocked.");
+for (const b of rows) {
+  const bs = toMin(b.start), be = toMin(b.end);
+  if (start < be && end > bs)
+    return res(false, "overlap", "Overlaps the booking " + b.start + "-" + b.end + ".");
+}
+return res(true, "available", "Room A-101 is available.");")`). |
 
 ### 4.3 Restrictions and workarounds
 
 | Restriction | Workaround |
 | --- | --- |
-| | |
+| I could not get the formula to read the rows of the `bookings` table (the Data provider and drag-and-drop did not work for me). | I wrote B1 and B2 as an array inside the formula. |
+| Typed text fields accept any text, so the formula must check the format itself. | The formula checks `HH:MM` with a regular expression and a whole-number duration, and returns `invalid_time` with a message. |
+| Free self-hosted Budibase has no version control or code review. | I saved screenshots and pasted the scripts into the report. |
 
 ### 4.4 Incomplete, mocked or simulated
 
 <!-- Everything in the low-code version that is incomplete, mocked or simulated, clearly labelled.
      "None" only if it is true. Write below this line -->
-
+B1 and B2 are written inside the formula, not read from the table `bookings`; the table exists but is not used by the logic. The decision, the reason code and the message are computed by Budibase on each click and no result was typed in by hand. 
 ---
 
 ## 5. Task 4 — common test suite
