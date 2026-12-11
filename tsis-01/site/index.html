@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Akniet Barakhan — Information Systems Student at KBTU</title>
+    <meta
+      name="description"
+      content="Personal portfolio of Akniet Barakhan, Information Systems student at KBTU (SITE): projects, courses, achievements and contacts."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body class="bg-slate-50 text-slate-800 antialiased">
+    <a
+      href="#main"
+      data-i18n="nav.skip"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-teal-700 focus:px-4 focus:py-2 focus:text-white"
+      >Skip to content</a
+    >
+
+    <header
+      class="fixed inset-x-0 top-0 z-40 bg-white transition-colors duration-200"
+    >
+      <div
+        class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6"
+      >
+        <a href="#home" class="text-base font-bold text-slate-900">
+          Akniet<span class="text-teal-700">.</span>
+        </a>
+
+        <nav aria-label="Main navigation" class="hidden md:block">
+          <ul class="flex items-center gap-1 text-sm text-slate-600">
+            <li><a data-nav-link href="#home" data-i18n="nav.home" class="rounded-md px-3 py-2 transition-colors hover:text-teal-700">Home</a></li>
+            <li><a data-nav-link href="#about" data-i18n="nav.about" class="rounded-md px-3 py-2 transition-colors hover:text-teal-700">About</a></li>
+            <li><a data-nav-link href="#subjects" data-i18n="nav.subjects" class="rounded-md px-3 py-2 transition-colors hover:text-teal-700">Subjects</a></li>
+            <li><a data-nav-link href="#projects" data-i18n="nav.projects" class="rounded-md px-3 py-2 transition-colors hover:text-teal-700">Projects</a></li>
+            <li><a data-nav-link href="#contact" data-i18n="nav.contact" class="rounded-md px-3 py-2 transition-colors hover:text-teal-700">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <div
+            role="group"
+            aria-label="Language"
+            class="flex items-center rounded-full border border-slate-200 bg-white p-0.5 text-xs font-semibold"
+          >
+            <button type="button" data-lang-btn="kk" aria-pressed="false" class="rounded-full px-2.5 py-1 text-slate-600 transition-colors hover:text-teal-700 aria-pressed:bg-teal-700 aria-pressed:text-white">KK</button>
+            <button type="button" data-lang-btn="ru" aria-pressed="false" class="rounded-full px-2.5 py-1 text-slate-600 transition-colors hover:text-teal-700 aria-pressed:bg-teal-700 aria-pressed:text-white">RU</button>
+            <button type="button" data-lang-btn="en" aria-pressed="false" class="rounded-full px-2.5 py-1 text-slate-600 transition-colors hover:text-teal-700 aria-pressed:bg-teal-700 aria-pressed:text-white">EN</button>
+          </div>
+
+          <button
+            type="button"
+            data-burger
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 md:hidden"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <nav
+        id="mobile-nav"
+        data-mobile-nav
+        aria-label="Mobile navigation"
+        class="hidden border-t border-slate-200 bg-white px-4 pb-4 pt-2 md:hidden"
+      >
+        <ul class="flex flex-col gap-1 text-sm text-slate-700">
+          <li><a data-nav-link href="#home" data-i18n="nav.home" class="block rounded-md px-3 py-2 hover:bg-teal-50 hover:text-teal-800">Home</a></li>
+          <li><a data-nav-link href="#about" data-i18n="nav.about" class="block rounded-md px-3 py-2 hover:bg-teal-50 hover:text-teal-800">About</a></li>
+          <li><a data-nav-link href="#subjects" data-i18n="nav.subjects" class="block rounded-md px-3 py-2 hover:bg-teal-50 hover:text-teal-800">Subjects</a></li>
+          <li><a data-nav-link href="#interests" data-i18n="nav.interests" class="block rounded-md px-3 py-2 hover:bg-teal-50 hover:text-teal-800">Interests</a></li>
+          <li><a data-nav-link href="#books" data-i18n="nav.books" class="block rounded-md px-3 py-2 hover:bg-teal-50 hover:text-teal-800">Books</a></li>
+          <li><a data-nav-link href="#music" data-i18n="nav.music" class="block rounded-md px-3 py-2 hover:bg-teal-50 hover:text-teal-800">Music</a></li>
+          <li><a data-nav-link href="#achievements" data-i18n="nav.achievements" class="block rounded-md px-3 py-2 hover:bg-teal-50 hover:text-teal-800">Achievements</a></li>
+          <li><a data-nav-link href="#projects" data-i18n="nav.projects" class="block rounded-md px-3 py-2 hover:bg-teal-50 hover:text-teal-800">Projects</a></li>
+          <li><a data-nav-link href="#plans" data-i18n="nav.plans" class="block rounded-md px-3 py-2 hover:bg-teal-50 hover:text-teal-800">Plans</a></li>
+          <li><a data-nav-link href="#contact" data-i18n="nav.contact" class="block rounded-md px-3 py-2 hover:bg-teal-50 hover:text-teal-800">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- ======== HOME ======== -->
+      <section
+        id="home"
+        class="flex min-h-[calc(100svh-4rem)] items-center overflow-hidden bg-gradient-to-b from-teal-50 via-slate-50 to-slate-50 pt-24"
+      >
+        <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 md:grid-cols-[1fr_auto]">
+          <div>
+            <p class="mb-3 text-sm font-semibold uppercase tracking-widest text-teal-700" data-i18n="home.greeting">Hello, I am</p>
+            <h1 class="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+              Akniet Barakhan
+            </h1>
+            <p class="mt-4 text-lg font-medium text-teal-700 sm:text-xl" data-i18n="home.subtitle">Information Systems Student at KBTU (SITE)</p>
+            <p class="mt-4 max-w-xl leading-relaxed text-slate-600" data-i18n="home.tagline">Student of the School of Information Technology and Engineering, interested in software development, data and modern web technologies.</p>
+
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href="#projects" data-i18n="home.viewProjects" class="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-800 hover:shadow-md">
+                View projects
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a href="#contact" data-i18n="home.contactMe" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-teal-600 hover:text-teal-700">
+                Contact me
+              </a>
+            </div>
+          </div>
+
+          <div class="mx-auto">
+            <div class="rounded-3xl bg-gradient-to-br from-teal-600 to-emerald-500 p-1.5 shadow-xl">
+              <img
+                src="/images/profile.jpeg"
+                alt="Portrait of Akniet Barakhan"
+                data-i18n-attr="alt:home.photoAlt"
+                width="288"
+                height="288"
+                loading="eager"
+                class="h-40 w-40 rounded-[1.35rem] bg-slate-100 object-cover sm:h-64 sm:w-64 md:h-72 md:w-72"
+                onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'flex h-40 w-40 items-center justify-center rounded-[1.35rem] bg-white text-4xl font-extrabold text-teal-700 sm:h-64 sm:w-64 md:h-72 md:w-72',textContent:'AB'}))"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======== ABOUT ======== -->
+      <section id="about" class="scroll-mt-20 py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="reveal">
+            <h2 class="text-3xl font-bold text-slate-900 sm:text-4xl" data-i18n="about.title">About me</h2>
+            <p class="mt-4 max-w-3xl leading-relaxed text-slate-600" data-i18n="about.lead">I am an Information Systems student at the Kazakh-British Technical University, School of Information Technology and Engineering (SITE).</p>
+          </div>
+
+          <dl class="reveal mt-10 grid gap-4 sm:grid-cols-2">
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <dt class="text-xs font-semibold uppercase tracking-wider text-teal-700" data-i18n="about.universityLabel">University</dt>
+              <dd class="mt-2 font-medium text-slate-900" data-i18n="about.university">Kazakh-British Technical University (KBTU)</dd>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <dt class="text-xs font-semibold uppercase tracking-wider text-teal-700" data-i18n="about.facultyLabel">Faculty</dt>
+              <dd class="mt-2 font-medium text-slate-900" data-i18n="about.faculty">School of Information Technology and Engineering (SITE)</dd>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <dt class="text-xs font-semibold uppercase tracking-wider text-teal-700" data-i18n="about.majorLabel">Major</dt>
+              <dd class="mt-2 font-medium text-slate-900" data-i18n="about.major">Information Systems</dd>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <dt class="text-xs font-semibold uppercase tracking-wider text-teal-700" data-i18n="about.schoolLabel">Previous high school</dt>
+              <dd class="mt-2 font-medium text-slate-900" data-i18n="about.school">Lyceum No. 39</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ======== SUBJECTS ======== -->
+      <section id="subjects" class="scroll-mt-20 bg-white py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="reveal">
+            <h2 class="text-3xl font-bold text-slate-900 sm:text-4xl" data-i18n="subjects.title">Completed subjects</h2>
+            <p class="mt-4 max-w-3xl leading-relaxed text-slate-600" data-i18n="subjects.lead">Courses I have successfully completed, grouped by semester. Use the filter to select a semester.</p>
+          </div>
+
+          <div
+            role="group"
+            aria-label="Filter courses by semester"
+            data-i18n-attr="aria-label:subjects.filterLabel"
+            class="reveal mt-8 flex flex-wrap gap-2"
+          >
+            <button type="button" data-semester-btn="all" aria-pressed="true" class="rounded-full bg-teal-700 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-teal-800" data-i18n="subjects.all">All</button>
+            <button type="button" data-semester-btn="s1" aria-pressed="false" class="rounded-full bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200 transition hover:ring-teal-500" data-i18n="subjects.s1">2024–2025 Fall</button>
+            <button type="button" data-semester-btn="s2" aria-pressed="false" class="rounded-full bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200 transition hover:ring-teal-500" data-i18n="subjects.s2">2024–2025 Spring</button>
+            <button type="button" data-semester-btn="s3" aria-pressed="false" class="rounded-full bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200 transition hover:ring-teal-500" data-i18n="subjects.s3">2025–2026 Fall</button>
+            <button type="button" data-semester-btn="s4" aria-pressed="false" class="rounded-full bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200 transition hover:ring-teal-500" data-i18n="subjects.s4">2025–2026 Spring</button>
+            <button type="button" data-semester-btn="s5" aria-pressed="false" class="rounded-full bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200 transition hover:ring-teal-500" data-i18n="subjects.s5">2026–2027 Fall</button>
+          </div>
+
+          <div class="reveal mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <!-- 2024–2025 Fall -->
+            <article data-semester="s1" class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-teal-700">INFT1101</p>
+              <h3 class="mt-1 font-semibold text-slate-900">Information and Communication Technologies (ICT)</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="subjects.courseDesc.inft1101">Fundamentals of information and communication technologies and practical computer skills.</p>
+            </article>
+            <article data-semester="s1" class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-teal-700">CSCI1103</p>
+              <h3 class="mt-1 font-semibold text-slate-900">Programming Principles I</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="subjects.courseDesc.csci1103">First programming course: variables, conditions, loops, functions and basic problem solving.</p>
+            </article>
+            <article data-semester="s1" class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-teal-700">MAT1245</p>
+              <h3 class="mt-1 font-semibold text-slate-900">Calculus I</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="subjects.courseDesc.mat1245">Limits, derivatives and integrals of functions of one variable with engineering applications.</p>
+            </article>
+            <article data-semester="s1" class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-teal-700">MATH1203</p>
+              <h3 class="mt-1 font-semibold text-slate-900">Linear Algebra for Engineers</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="subjects.courseDesc.math1203">Vectors, matrices, systems of linear equations and their applications in engineering.</p>
+            </article>
+            <article data-semester="s1" class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-teal-700">LAN1197</p>
+              <h3 class="mt-1 font-semibold text-slate-900">Foreign Language (English Intermediate B1)</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="subjects.courseDesc.lan1197">Intermediate English (B1): academic reading, writing, listening and speaking.</p>
+            </article>
+            <article data-semester="s1" class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-teal-700">HUM1101</p>
+              <h3 class="mt-1 font-semibold text-slate-900">History of Kazakhstan</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="subjects.courseDesc.hum1101">Key periods and events in the history of Kazakhstan from ancient times to independence.</p>
+            </article>
+
+            <!-- 2024–2025 Spring -->
+            <article data-semester="s2" class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-teal-700">CSCI1102</p>
+              <h3 class="mt-1 font-semibold text-slate-900">Discrete Structures</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="subjects.courseDesc.csci1102">Logic, sets, relations, graphs and combinatorics as mathematical foundations of computing.</p>
+            </article>
+            <article data-semester="s2" class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-teal-700">MAT1246</p>
+              <h3 class="mt-1 font-semibold text-slate-900">Calculus II</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="subjects.courseDesc.mat1246">Techniques of integration, sequences and series, and multivariable calculus basics.</p>
+            </article>
+            <article data-semester="s2" class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-teal-700">CSCI1204</p>
+              <h3 class="mt-1 font-semibold text-slate-900">Programming Principles II</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="subjects.courseDesc.csci1204">Continuation of programming: data structures, recursion, files and larger programs.</p>
+            </article>
+            <article data-semester="s2" class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-teal-700">LAN1197</p>
+              <h3 class="mt-1 font-semibold text-slate-900">Foreign Language (English Intermediate B1)</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="subjects.courseDesc.lan1197">Intermediate English (B1): academic reading, writing, listening and speaking.</p>
+            </article>
+            <article data-semester="s2" class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-teal-700">HUM1141</p>
+              <h3 class="mt-1 font-semibold text-slate-900">Module of Social and Political Knowledge (Political Science, Sociology, Cultural Studies, Psychology)</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="subjects.courseDesc.hum1141">Module of social and political knowledge: political science, sociology, cultural studies and psychology.</p>
+            </article>
+
+            <!-- 2025–2026 Fall -->
+            <article data-semester="s3" class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-teal-700">CSCI3115</p>
+              <h3 class="mt-1 font-semibold text-slate-900">Computer Architecture</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="subjects.courseDesc.csci3115">Processor organization, memory hierarchy, instruction execution and low-level computer operation.</p>
+            </article>
+            <article data-semester="s3" class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-teal-700">CSCI2105</p>
+              <h3 class="mt-1 font-semibold text-slate-900">Algorithms and Data Structures</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="subjects.courseDesc.csci2105">Classic algorithms, data structures and complexity analysis for efficient problem solving.</p>
+            </article>
+            <article data-semester="s3" class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-teal-700">PHE108</p>
+              <h3 class="mt-1 font-semibold text-slate-900">Physical Education</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="subjects.courseDesc.phe108">Physical education and sport classes for general fitness and health.</p>
+            </article>
+            <article data-semester="s3" class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-teal-700">CSCI2104</p>
+              <h3 class="mt-1 font-semibold text-slate-900">Databases</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="subjects.courseDesc.csci2104">Relational databases, SQL, data modeling and basics of database application design.</p>
+            </article>
+            <article data-semester="s3" class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-teal-700">LAN1119</p>
+              <h3 class="mt-1 font-semibold text-slate-900">Russian Language</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="subjects.courseDesc.lan1119">Russian language: academic and professional communication skills.</p>
+            </article>
+            <article data-semester="s3" class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-teal-700">STAT2201</p>
+              <h3 class="mt-1 font-semibold text-slate-900">Statistics</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="subjects.courseDesc.stat2201">Descriptive statistics, probability, distributions and statistical inference.</p>
+            </article>
+
+            <!-- 2025–2026 Spring -->
+            <article data-semester="s4" class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-teal-700">INFT2205</p>
+              <h3 class="mt-1 font-semibold text-slate-900">Web Programming</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="subjects.courseDesc.inft2205">Client-side and server-side web development: HTML, CSS, JavaScript and backend basics.</p>
+            </article>
+            <article data-semester="s4" class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-teal-700">INFT3212</p>
+              <h3 class="mt-1 font-semibold text-slate-900">Blockchain Technology and Applications</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="subjects.courseDesc.inft3212">Blockchain technology and applications: distributed ledgers, smart contracts and use cases.</p>
+            </article>
+            <article data-semester="s4" class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-teal-700">PHE108</p>
+              <h3 class="mt-1 font-semibold text-slate-900">Physical Education</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="subjects.courseDesc.phe108">Physical education and sport classes for general fitness and health.</p>
+            </article>
+            <article data-semester="s4" class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-teal-700">INFT2102</p>
+              <h3 class="mt-1 font-semibold text-slate-900">IT Infrastructure and Computer Networks</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="subjects.courseDesc.inft2102">Computer networks, network protocols and IT infrastructure organization and administration.</p>
+            </article>
+            <article data-semester="s4" class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-teal-700">LAN1176</p>
+              <h3 class="mt-1 font-semibold text-slate-900">Professional Kazakh Language (C2)</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="subjects.courseDesc.lan1176">Professional Kazakh language at C2 level for academic and work contexts.</p>
+            </article>
+            <article data-semester="s4" class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-teal-700">CSCI2106</p>
+              <h3 class="mt-1 font-semibold text-slate-900">Object-Oriented Programming and Design</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="subjects.courseDesc.csci2106">Object-oriented programming and design: classes, inheritance, polymorphism and design principles.</p>
+            </article>
+          </div>
+
+          <p data-subjects-empty class="mt-6 hidden rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center text-sm text-slate-500" data-i18n="subjects.empty">No courses in this semester yet.</p>
+        </div>
+      </section>
+
+      <!-- ======== INTERESTS ======== -->
+      <section id="interests" class="scroll-mt-20 py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="reveal">
+            <h2 class="text-3xl font-bold text-slate-900 sm:text-4xl" data-i18n="interests.title">Interests &amp; hobbies</h2>
+            <p class="mt-4 max-w-3xl leading-relaxed text-slate-600" data-i18n="interests.lead">What I enjoy doing outside of my studies.</p>
+          </div>
+
+          <ul class="reveal mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <li class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              </span>
+              <span class="text-sm font-medium text-slate-800" data-i18n="interests.items.reading">Reading Kazakh literature and books</span>
+            </li>
+            <li class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="3"/><path d="m12 8-4 4 3 3-2 6"/><path d="m12 8 4 4-3 3 2 6"/></svg>
+              </span>
+              <span class="text-sm font-medium text-slate-800" data-i18n="interests.items.stretch">Aerostretching</span>
+            </li>
+            <li class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1-2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/></svg>
+              </span>
+              <span class="text-sm font-medium text-slate-800" data-i18n="interests.items.workout">Working out</span>
+            </li>
+            <li class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3"/></svg>
+              </span>
+              <span class="text-sm font-medium text-slate-800" data-i18n="interests.items.hiking">Hiking in the mountains</span>
+            </li>
+            <li class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 .8-.3.8-.8v-3.3c0-.5-.2-.8-.6-1L19 10.5 17.7 7.3c-.2-.5-.6-.8-1.1-.8H9.4c-.5 0-.9.3-1.1.8L7 10.5l-2.2 1.4c-.4.2-.6.5-.6 1v3.3c0 .5.2.8.8.8H7"/><circle cx="7.5" cy="17" r="2"/><path d="M9.5 17h5"/><circle cx="16.5" cy="17" r="2"/></svg>
+              </span>
+              <span class="text-sm font-medium text-slate-800" data-i18n="interests.items.driving">Driving a car</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ======== BOOKS ======== -->
+      <section id="books" class="scroll-mt-20 bg-white py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="reveal">
+            <h2 class="text-3xl font-bold text-slate-900 sm:text-4xl" data-i18n="books.title">Favorite books</h2>
+            <p class="mt-4 max-w-3xl leading-relaxed text-slate-600" data-i18n="books.lead">Kazakh literature I keep coming back to.</p>
+          </div>
+
+          <ul class="reveal mt-8 grid gap-4 sm:grid-cols-2">
+            <li class="group flex gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-md">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-700/10 text-teal-700">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              </span>
+              <div>
+                <h3 lang="kk" class="font-semibold text-slate-900">Ақ Боз Үй</h3>
+                <p class="mt-1 text-sm text-slate-600">Smagul Elubay</p>
+              </div>
+            </li>
+            <li class="group flex gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-md">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-700/10 text-teal-700">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              </span>
+              <div>
+                <h3 lang="kk" class="font-semibold text-slate-900">Қаныш және Ғылыми майдан</h3>
+                <p class="mt-1 text-sm text-slate-600">Otbasy Khrestomatiyasy</p>
+              </div>
+            </li>
+            <li class="group flex gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-md">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-700/10 text-teal-700">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              </span>
+              <div>
+                <h3 lang="kk" class="font-semibold text-slate-900">Гауһар тас</h3>
+                <p class="mt-1 text-sm text-slate-600">Dulat Isabekov</p>
+              </div>
+            </li>
+            <li class="group flex gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-md">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-700/10 text-teal-700">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              </span>
+              <div>
+                <h3 lang="kk" class="font-semibold text-slate-900">Атау кере</h3>
+                <p class="mt-1 text-sm text-slate-600">Oralkhan Bokey</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ======== MUSIC ======== -->
+      <section id="music" class="scroll-mt-20 py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="reveal">
+            <h2 class="text-3xl font-bold text-slate-900 sm:text-4xl" data-i18n="music.title">Favorite music</h2>
+            <p class="mt-4 max-w-3xl leading-relaxed text-slate-600" data-i18n="music.lead">Tracks on repeat. Click the play icon to open a track on YouTube.</p>
+          </div>
+
+          <ul class="reveal mt-8 grid gap-4 sm:grid-cols-2">
+            <li class="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-teal-300 hover:shadow-md">
+              <div>
+                <h3 class="font-semibold text-slate-900">Love Options (연애의 조건)</h3>
+                <p class="mt-1 text-sm text-slate-600">BESTie</p>
+              </div>
+              <a href="https://youtu.be/NPqtL1dtrlA" target="_blank" rel="noopener noreferrer" aria-label="Open on YouTube: Love Options (연애의 조건) — BESTie" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-red-600/10 text-red-600 transition hover:bg-red-600 hover:text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              </a>
+            </li>
+            <li class="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-teal-300 hover:shadow-md">
+              <div>
+                <h3 class="font-semibold text-slate-900">We Don't Talk Anymore (feat. Selena Gomez)</h3>
+                <p class="mt-1 text-sm text-slate-600">Charlie Puth</p>
+              </div>
+              <a href="https://youtu.be/3AtDnEC4zak" target="_blank" rel="noopener noreferrer" aria-label="Open on YouTube: We Don't Talk Anymore — Charlie Puth" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-red-600/10 text-red-600 transition hover:bg-red-600 hover:text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              </a>
+            </li>
+            <li class="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-teal-300 hover:shadow-md">
+              <div>
+                <h3 lang="kk" class="font-semibold text-slate-900">Бақытты бол</h3>
+                <p class="mt-1 text-sm text-slate-600">Нұржан Керменбаев</p>
+              </div>
+              <a href="https://youtu.be/SRgNZJ_a90w" target="_blank" rel="noopener noreferrer" aria-label="Open on YouTube: Бақытты бол — Нұржан Керменбаев" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-red-600/10 text-red-600 transition hover:bg-red-600 hover:text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              </a>
+            </li>
+            <li class="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-teal-300 hover:shadow-md">
+              <div>
+                <h3 class="font-semibold text-slate-900">Радость</h3>
+                <p class="mt-1 text-sm text-slate-600">Sadraddin, Andro</p>
+              </div>
+              <a href="https://youtu.be/WTvvFaIBGAY" target="_blank" rel="noopener noreferrer" aria-label="Open on YouTube: Радость — Sadraddin, Andro" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-red-600/10 text-red-600 transition hover:bg-red-600 hover:text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ======== ACHIEVEMENTS ======== -->
+      <section id="achievements" class="scroll-mt-20 bg-white py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="reveal">
+            <h2 class="text-3xl font-bold text-slate-900 sm:text-4xl" data-i18n="achievements.title">Achievements</h2>
+            <p class="mt-4 max-w-3xl leading-relaxed text-slate-600" data-i18n="achievements.lead">Milestones I am proud of.</p>
+          </div>
+
+          <div class="reveal mt-8 grid gap-4 sm:grid-cols-2">
+            <article class="flex gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+              </span>
+              <div>
+                <h3 class="font-semibold text-slate-900" data-i18n="achievements.items.untTitle">UNT — 126 points</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="achievements.items.untText">Scored 126 points on the Unified National Testing (UNT) during admission to university.</p>
+              </div>
+            </article>
+            <article class="flex gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-700/10 text-teal-700">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+              </span>
+              <div>
+                <h3 class="font-semibold text-slate-900" data-i18n="achievements.items.engTitle">English B1 — self-taught</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="achievements.items.engText">Reached English B1 level independently, without taking any language courses.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======== PROJECTS ======== -->
+      <section id="projects" class="scroll-mt-20 py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="reveal">
+            <h2 class="text-3xl font-bold text-slate-900 sm:text-4xl" data-i18n="projects.title">Projects</h2>
+            <p class="mt-4 max-w-3xl leading-relaxed text-slate-600" data-i18n="projects.lead">Team and personal projects I have worked on.</p>
+          </div>
+
+          <div class="reveal mt-8 grid gap-5 lg:grid-cols-3">
+            <article class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+              <div class="flex items-center gap-3">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-700/10 text-teal-700">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"/><line x1="8" x2="16" y1="12" y2="12"/></svg>
+                </span>
+                <h3 class="font-semibold text-slate-900">NASA-NeoWs-Near-Earth-Objects</h3>
+              </div>
+              <p class="mt-4 flex-1 text-sm leading-relaxed text-slate-600" data-i18n="projects.items.nasa.desc">Data collection and preparation pipeline (SIS2 team project with Kenzhebay Ayala and Akniyet Barakhan): NASA API data is saved to a raw CSV, streamed through a Kafka producer and consumer, validated with Pandera, cleaned, and loaded into SQLite.</p>
+              <p class="mt-3 rounded-lg bg-slate-50 p-3 font-mono text-xs leading-relaxed text-slate-600" data-i18n="projects.items.nasa.pipeline">Pipeline: NASA API → raw_data.csv → Kafka producer → Kafka consumer → Pandera validation → cleaning → SQLite</p>
+              <ul class="mt-4 flex flex-wrap gap-2" aria-label="Tech stack">
+                <li class="rounded-full bg-teal-700/10 px-3 py-1 text-xs font-semibold text-teal-800">NASA NeoWs API</li>
+                <li class="rounded-full bg-teal-700/10 px-3 py-1 text-xs font-semibold text-teal-800">Apache Kafka</li>
+                <li class="rounded-full bg-teal-700/10 px-3 py-1 text-xs font-semibold text-teal-800">Pandera</li>
+                <li class="rounded-full bg-teal-700/10 px-3 py-1 text-xs font-semibold text-teal-800">pandas</li>
+                <li class="rounded-full bg-teal-700/10 px-3 py-1 text-xs font-semibold text-teal-800">SQLite3</li>
+              </ul>
+              <a href="https://github.com/kenzhebayayala/NASA-NeoWs-Near-Earth-Objects-" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-teal-700 transition hover:text-teal-900">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                <span data-i18n="projects.viewOnGithub">View on GitHub</span>
+              </a>
+            </article>
+
+            <article class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+              <div class="flex items-center gap-3">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-700/10 text-teal-700">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M4 12h16"/><path d="M4 18h16"/><path d="M10 4v16"/></svg>
+                </span>
+                <h3 class="font-semibold text-slate-900">Smart Study Web App</h3>
+              </div>
+              <p class="mt-4 flex-1 text-sm leading-relaxed text-slate-600" data-i18n="projects.items.smartStudy.desc">A student productivity web app to plan tasks, keep notes, schedule classes and exams, time focus blocks with a Pomodoro timer, and study with ambient rain or lo-fi sounds.</p>
+              <ul class="mt-4 flex flex-wrap gap-2" aria-label="Tech stack">
+                <li class="rounded-full bg-teal-700/10 px-3 py-1 text-xs font-semibold text-teal-800">Web App</li>
+                <li class="rounded-full bg-teal-700/10 px-3 py-1 text-xs font-semibold text-teal-800">Pomodoro</li>
+                <li class="rounded-full bg-teal-700/10 px-3 py-1 text-xs font-semibold text-teal-800">Notes</li>
+                <li class="rounded-full bg-teal-700/10 px-3 py-1 text-xs font-semibold text-teal-800">Scheduler</li>
+              </ul>
+              <a href="https://github.com/turarbekova-dinara/smart-study-app" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-teal-700 transition hover:text-teal-900">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                <span data-i18n="projects.viewOnGithub">View on GitHub</span>
+              </a>
+            </article>
+
+            <article class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+              <div class="flex items-center gap-3">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-700/10 text-teal-700">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+                </span>
+                <h3 class="font-semibold text-slate-900">Analysis-of-popular-Roblox-games</h3>
+              </div>
+              <p class="mt-4 flex-1 text-sm leading-relaxed text-slate-600" data-i18n="projects.items.roblox.desc">Data collection pipeline that scrapes dynamic Roblox game charts (trending, top playing now) using Playwright, followed by data cleaning and loading into a database.</p>
+              <ul class="mt-4 flex flex-wrap gap-2" aria-label="Tech stack">
+                <li class="rounded-full bg-teal-700/10 px-3 py-1 text-xs font-semibold text-teal-800">Playwright</li>
+                <li class="rounded-full bg-teal-700/10 px-3 py-1 text-xs font-semibold text-teal-800">Web Scraping</li>
+                <li class="rounded-full bg-teal-700/10 px-3 py-1 text-xs font-semibold text-teal-800">Data Cleaning</li>
+                <li class="rounded-full bg-teal-700/10 px-3 py-1 text-xs font-semibold text-teal-800">Database</li>
+              </ul>
+              <a href="https://github.com/kenzhebayayala/Analysis-of-popular-Roblox-games" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-teal-700 transition hover:text-teal-900">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                <span data-i18n="projects.viewOnGithub">View on GitHub</span>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======== PLANS ======== -->
+      <section id="plans" class="scroll-mt-20 bg-white py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="reveal">
+            <h2 class="text-3xl font-bold text-slate-900 sm:text-4xl" data-i18n="plans.title">Future plans</h2>
+            <p class="mt-4 max-w-3xl leading-relaxed text-slate-600" data-i18n="plans.lead">Where I am heading next.</p>
+          </div>
+
+          <div class="reveal mt-8 grid gap-4 sm:grid-cols-2">
+            <article class="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm">
+              <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-700/10 text-teal-700">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              </span>
+              <h3 class="mt-4 font-semibold text-slate-900" data-i18n="plans.careerTitle">Find my career path</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="plans.careerText">Finding a career path driven by genuine personal passion and my own will.</p>
+            </article>
+            <article class="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm">
+              <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-700/10 text-teal-700">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+              </span>
+              <h3 class="mt-4 font-semibold text-slate-900" data-i18n="plans.mastersTitle">Master's degree abroad</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="plans.mastersText">Pursuing a Master’s degree at a business school abroad — considering China, Italy, or the USA.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======== CONTACT ======== -->
+      <section id="contact" class="scroll-mt-20 py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="reveal">
+            <h2 class="text-3xl font-bold text-slate-900 sm:text-4xl" data-i18n="contact.title">Contact</h2>
+            <p class="mt-4 max-w-3xl leading-relaxed text-slate-600" data-i18n="contact.lead">Feel free to reach out — I am always open to new people and ideas.</p>
+          </div>
+
+          <div class="reveal mt-8 grid gap-4 sm:grid-cols-3">
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:col-span-1">
+              <p class="text-xs font-semibold uppercase tracking-wider text-teal-700" data-i18n="contact.emailLabel">Email</p>
+              <a href="mailto:barahanakniet@gmail.com" class="mt-2 block break-all font-medium text-slate-900 transition hover:text-teal-700">barahanakniet@gmail.com</a>
+              <button
+                type="button"
+                data-copy-email="barahanakniet@gmail.com"
+                class="mt-4 inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-teal-600 hover:text-teal-700"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span data-i18n="contact.copyEmail">Copy e-mail</span>
+              </button>
+              <p data-copy-status aria-live="polite" class="mt-3 min-h-5 text-sm text-teal-700"></p>
+            </div>
+
+            <a href="https://github.com/AknietBarakhan" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-md">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-900/5 text-slate-800 transition group-hover:bg-slate-900 group-hover:text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              </span>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-teal-700" data-i18n="contact.github">GitHub</p>
+                <p class="mt-1 font-medium text-slate-900">AknietBarakhan</p>
+              </div>
+            </a>
+
+            <a href="https://www.linkedin.com/in/akniet-barakhan-687b40416" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-md">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-700/10 text-teal-700 transition group-hover:bg-teal-700 group-hover:text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+              </span>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-teal-700" data-i18n="contact.linkedin">LinkedIn</p>
+                <p class="mt-1 font-medium text-slate-900">akniet-barakhan</p>
+              </div>
+            </a>
+          </div>
+
+          <p class="reveal mt-8 text-sm text-slate-500">
+            <span data-i18n="contact.privacyNote">How this site handles data is described on the</span>
+            <a href="/privacy.html" class="font-semibold text-teal-700 underline-offset-2 hover:underline" data-i18n="contact.privacyLink">privacy page</a>.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white py-8">
+      <div class="mx-auto flex max-w-6xl flex-col items-center gap-3 px-4 text-center sm:px-6">
+        <p class="text-sm font-semibold text-slate-900">Akniet Barakhan</p>
+        <p class="text-sm text-slate-500" data-i18n="footer.built">Built with Vite and plain JavaScript. No cookies, no trackers.</p>
+        <a href="/privacy.html" class="text-sm font-semibold text-teal-700 underline-offset-2 hover:underline" data-i18n="footer.privacy">Privacy</a>
+      </div>
+    </footer>
+  </body>
+</html>

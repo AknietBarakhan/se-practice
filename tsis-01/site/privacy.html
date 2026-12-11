@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy — Akniet Barakhan Portfolio</title>
+    <meta
+      name="description"
+      content="Privacy statement of the Akniet Barakhan portfolio site: no personal data is collected, no cookies or trackers, only the chosen UI language is saved."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="module" src="/src/privacy.js"></script>
+  </head>
+  <body class="bg-slate-50 text-slate-800 antialiased">
+    <a
+      href="#main"
+      data-i18n="nav.skip"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-teal-700 focus:px-4 focus:py-2 focus:text-white"
+      >Skip to content</a
+    >
+
+    <header class="fixed inset-x-0 top-0 z-40 bg-white shadow-sm">
+      <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+        <a href="/" class="text-base font-bold text-slate-900">
+          Akniet<span class="text-teal-700">.</span>
+        </a>
+        <div class="flex items-center gap-3">
+          <div
+            role="group"
+            aria-label="Language"
+            class="flex items-center rounded-full border border-slate-200 bg-white p-0.5 text-xs font-semibold"
+          >
+            <button type="button" data-lang-btn="kk" aria-pressed="false" class="rounded-full px-2.5 py-1 text-slate-600 transition-colors hover:text-teal-700 aria-pressed:bg-teal-700 aria-pressed:text-white">KK</button>
+            <button type="button" data-lang-btn="ru" aria-pressed="false" class="rounded-full px-2.5 py-1 text-slate-600 transition-colors hover:text-teal-700 aria-pressed:bg-teal-700 aria-pressed:text-white">RU</button>
+            <button type="button" data-lang-btn="en" aria-pressed="false" class="rounded-full px-2.5 py-1 text-slate-600 transition-colors hover:text-teal-700 aria-pressed:bg-teal-700 aria-pressed:text-white">EN</button>
+          </div>
+          <a
+            href="/"
+            class="hidden items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-teal-600 hover:text-teal-700 sm:inline-flex"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+            <span data-i18n="footer.privacyBack">Back to portfolio</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="mx-auto max-w-3xl px-4 pb-24 pt-28 sm:px-6">
+      <h1 class="text-3xl font-bold text-slate-900 sm:text-4xl" data-i18n="privacy.title">Privacy</h1>
+      <p class="mt-3 text-sm text-slate-500" data-i18n="privacy.updated">Last updated: December 2026</p>
+
+      <div class="mt-8 space-y-6 leading-relaxed text-slate-600">
+        <p data-i18n="privacy.p1">
+          This is a personal study and portfolio website of Akniet Barakhan. It publishes
+          study and portfolio information only: education, completed courses, interests,
+          favorite books and music, achievements, projects, and public contact links.
+        </p>
+        <p data-i18n="privacy.p2">
+          Zero personal data is collected. This site does not use cookies, analytics,
+          advertising, or third-party tracking scripts of any kind. There is no contact
+          form and no server-side data storage.
+        </p>
+        <p data-i18n="privacy.p3">
+          The only thing saved on your device is your chosen interface language (KK, RU,
+          or EN). It is stored in your browser's local storage under the key "lang" so
+          the site opens in the same language next time. You can clear it at any time by
+          clearing your browser's site data.
+        </p>
+        <p data-i18n="privacy.p4">
+          No student ID, phone number, home address, or grades are published anywhere on
+          this site.
+        </p>
+      </div>
+
+      <a
+        href="/"
+        class="mt-10 inline-flex items-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-800 sm:hidden"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        <span data-i18n="footer.privacyBack">Back to portfolio</span>
+      </a>
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white py-8">
+      <div class="mx-auto max-w-6xl px-4 text-center sm:px-6">
+        <p class="text-sm text-slate-500" data-i18n="footer.built">Built with Vite and plain JavaScript. No cookies, no trackers.</p>
+      </div>
+    </footer>
+  </body>
+</html>
