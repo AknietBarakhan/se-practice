@@ -136,15 +136,16 @@ language version exists (`n/a` for an image without text).
 | About: KBTU, major, previous high school | yes | yes | yes | Written by me from my own facts | mine |
 | Interests, hobbies and extracurricular activities | yes | yes | yes  | Written by me | mine |
 | Achievements and completed subjects (descriptions only, no files) | yes | yes | yes | Written by me from my own record | Mine |
-| Projects section (title, description, technologies, link)	| yes | yes | yes | My own projects, <TODO: names> | Mine; code links point to my own repositories |
+| Projects section (title, description, technologies, link)	| yes | yes | yes | My own projects: "NASA-NeoWs-Near-Earth-Objects", "Analysis-of-popular-Roblox-games
+", "University Portal System" | Mine; code links point to my own repositories |
 | Future study and career plans | yes | yes	| yes | Written by me | Mine |
 | Contact section | yes | yes | yes | My own professional e-mail and my own GitHub/LinkedIn profiles | Mine |
 | Privacy statement | yes | yes | yes | Written by me | Mine |
 | Profile photograph | n/a | n/a | n/a | Photo of me, taken by a friend, compressed | Mine; if taken by someone else, their permission is yes |
 | Project screenshots | n/a | n/a | n/a | Screenshots of my own work | Mine |
-| Icons (menu, social, language) | n/a | n/a	| n/a | <TODO: icon set, e.g. Lucide>	<TODO: its licence, e.g. MIT/ISC>; attribution in site/README.md |
-| Fonts | n/a	| n/a | n/a | <TODO: system fonts, or a self-hosted font> | <TODO: e.g. SIL OFL 1.1> | 
-| CSS framework (Tailwind CSS) | n/a | n/a | n/a | Tailwind Labs	| MIT; listed in site/README.md |
+| Icons (menu, social, language) | n/a | n/a | n/a | Lucide icon set (lucide.dev), contributors of the Lucide project | ISC licence; attribution in site/README.md |
+| Fonts | n/a | n/a | n/a | System font stack (no external font files) | No licence needed: fonts come with the visitor's operating system |
+| CSS framework (Tailwind CSS) | n/a | n/a | n/a | Tailwind Labs | MIT; listed in site/README.md |
 | External links (GitHub, LinkedIn, project repos) | n/a | n/a | n/a | Profiles and repositories owned by me | Mine |
 
 ### 3.2 Personal details
