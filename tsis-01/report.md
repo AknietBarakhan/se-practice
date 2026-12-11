@@ -116,8 +116,8 @@ is optional: a question you asked me, and the answer, if any.
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
 | CP1 Requirements | 2026-12-11 | 7a9afd9 | | §2 and §3 written: baseline, 10 FR, 7 NFR, 7 stories with AC, backlog |
-| CP2 Design | | | | |
-| CP3 Prototype | | | | |
+| CP2 Design | 2026-12-11 | 0d07af6 | | |
+| CP3 Prototype | 2026-12-11 | 9c9ae55 | | |
 | CP4 Quality | | | | |
 | CP5 Launch | | | | |
 
@@ -259,7 +259,97 @@ is none.
 The exact initial prompt:
 
 ```text
-(paste here)
+Build a dynamic, modern personal portfolio website for a university student. Follow these requirements strictly.
+STACK AND ARCHITECTURE
+• Vite + Tailwind CSS + plain JavaScript (ES modules). No React, Vue, or TypeScript; no heavy UI libraries.
+• Multi-page Vite build with two pages: index.html (main portfolio with smooth section navigation and interactive tabs/modals) and privacy.html. npm run build must produce a clean static dist/ folder.
+• No backend, no database, no API keys, no cookies, no third-party tracking scripts, no external CDNs, no Google Fonts. Use a clean system font stack.
+• Icons: Lucide icons rendered as crisp inline SVGs.
+LANGUAGES & RELIABLE RENDERING (CRITICAL)
+• Three complete languages: Kazakh (kk), Russian (ru), and English (en).
+• Default Fallback Rule: Every HTML element with data-i18n="key" MUST contain the full English text directly inside the HTML tag by default so the page is NEVER blank even before JavaScript loads.
+• Store translations in src/translations.js (as exported JS objects kk, ru, en—do NOT use fetch() on external JSON files so it never fails on preview servers or subpaths).
+• src/i18n.js checks localStorage.getItem("lang"), falls back to navigator.language (kk, ru, or en), or defaults to en. It updates all [data-i18n] elements, [data-i18n-attr] attributes, <html lang>, document.title, and meta description.
+• Header language switcher with three buttons (KK / RU / EN) on both pages. Switching updates text instantly without reloading, preserves scroll position and URL #hash, saves to localStorage (wrapped in try/catch), and sets aria-pressed="true" on the active button.
+SECTIONS AND EXACT CONTENT
+Use ONLY the true facts below. Translate all content accurately into Kazakh, Russian, and English. Do NOT invent fake facts or "Lorem ipsum".
+index.html sections in this exact order with matching IDs: home, about, subjects, interests, books, music, achievements, projects, plans, contact.
+1. Home (#home):
+	• Name: Akniet Barakhan
+	• Subtitle: Information Systems Student at KBTU (SITE)
+	• Profile photo: public/images/profile.jpg (use a clean, styled placeholder avatar/frame if missing) with translated alt text.
+	• Quick navigation buttons to Projects and Contact.
+2. About (#about):
+	• University: Kazakh-British Technical University (KBTU), Faculty: School of Information Technology and Engineering (SITE), Major: Information Systems.
+	• Previous High School: Lyceum No. 39.
+3. Completed Subjects (#subjects):
+	• Include an interactive semester filter (All, 2024–2025 Fall, 2024–2025 Spring, 2025–2026 Fall, 2025–2026 Spring, 2026–2027 Fall) so visitors can dynamically filter courses.
+	• List all 24 completed courses with their codes, titles, and a concise, accurate one-line description of what each course covers:
+		• 2024–2025 Fall:
+			• INFT1101 — Information and Communication Technologies (ICT)
+			• CSCI1103 — Programming Principles I
+			• MAT1245 — Calculus I
+			• MATH1203 — Linear Algebra for Engineers
+			• LAN1197 — Foreign Language (English Intermediate B1)
+			• HUM1101 — History of Kazakhstan
+		• 2024–2025 Spring:
+			• CSCI1102 — Discrete Structures
+			• MAT1246 — Calculus II
+			• CSCI1204 — Programming Principles II
+			• LAN1197 — Foreign Language (English Intermediate B1)
+			• HUM1141 — Module of Social and Political Knowledge (Political Science, Sociology, Cultural Studies, Psychology)
+		• 2025–2026 Fall:
+			• CSCI3115 — Computer Architecture
+			• CSCI2105 — Algorithms and Data Structures
+			• PHE108 — Physical Education
+			• CSCI2104 — Databases
+			• LAN1119 — Russian Language
+			• STAT2201 — Statistics
+		• 2025–2026 Spring:
+			• INFT2205 — Web Programming
+			• INFT3212 — Blockchain Technology and Applications
+			• PHE108 — Physical Education
+			• INFT2102 — IT Infrastructure and Computer Networks
+			• LAN1176 — Professional Kazakh Language (C2)
+			• CSCI2106 — Object-Oriented Programming and Design
+4. Interests & Hobbies (#interests):
+	• Reading Kazakh literature and books, aerostretching, working out, hiking in the mountains, driving a car.
+5. Favorite Books (#books):
+	• Display as clean cards with title and author (keep original Kazakh titles accurately transliterated/translated in RU/EN):
+		1. Ақ Боз Үй (Ak Boz Ui) — Smagul Elubay (Смағұл Елубай)
+		2. Қаныш және Ғылыми майдан (Kanysh and the Scientific Front) — Otbasy Khrestomatiyasy (Отбасы хрестоматиясы)
+		3. Гауһар тас (Gauhar Tas) — Dulat Isabekov (Дулат Исабеков)
+		4. Атау кере (Atau Kere) — Oralkhan Bokey (Оралхан Бөкей)
+6. Favorite Music (#music):
+	• Display as interactive track cards with a play/YouTube icon and direct external links (target="_blank" rel="noopener noreferrer") to YouTube:
+		1. BESTie (베스티) — Love Options (연애의 조건): https://youtu.be/NPqtL1dtrlA
+		2. Charlie Puth — We Don't Talk Anymore (feat. Selena Gomez): https://youtu.be/3AtDnEC4zak
+		3. Нұржан Керменбаев — Бақытты бол: https://youtu.be/SRgNZJ_a90w
+		4. Sadraddin, Andro — Радость: https://youtu.be/WTvvFaIBGAY
+7. Achievements (#achievements):
+	• Scored 126 points on the Unified National Testing (UNT).
+	• Reached English B1 level independently without taking any courses.
+8. Projects (#projects):
+	• Render as rich project cards with tech stack badges, description, and GitHub link (target="_blank" rel="noopener noreferrer"):
+		1. NASA-NeoWs-Near-Earth-Objects: Data Collection & Preparation (SIS2) team project (Kenzhebay Ayala, Akniyet Barakhan). Stack: NASA NeoWs API, Apache Kafka, Pandera, pandas, SQLite3. Pipeline: NASA API → raw_data.csv → Kafka producer → Kafka consumer → Pandera validation → cleaning → SQLite. Link: https://github.com/kenzhebayayala/NASA-NeoWs-Near-Earth-Objects-
+		2. Smart Study Web App: A student productivity web app to plan tasks, keep notes, schedule classes and exams, time focus blocks with a Pomodoro timer, and study with ambient rain or lo-fi sounds. Link: https://github.com/turarbekova-dinara/smart-study-app
+		3. Analysis-of-popular-Roblox-games: Data collection pipeline scraping dynamic Roblox game charts (trending, top playing now) using Playwright, followed by data cleaning and database loading. Link: https://github.com/kenzhebayayala/Analysis-of-popular-Roblox-games
+9. Future Plans (#plans):
+	• Finding a career path driven by genuine personal passion and own will, and pursuing a Master's degree at a business school abroad (considering China, Italy, or the USA).
+10. Contact (#contact):
+	• Email: barahanakniet@gmail.com (mailto: link + "Copy e-mail" button that shows a translated confirmation or error message inside an aria-live="polite" region).
+	• GitHub: https://github.com/AknietBarakhan (target="_blank" rel="noopener noreferrer")
+	• LinkedIn: https://www.linkedin.com/in/akniet-barakhan-687b40416 (target="_blank" rel="noopener noreferrer")
+	• No contact form. Never include student ID, phone number, address, or grades.
+PRIVACY PAGE (privacy.html)
+• Short, clear privacy statement explaining what study/portfolio info is published, that zero personal data is collected, no cookies or trackers are used, and only the chosen UI language is saved in localStorage (key: "lang"). Includes a back link to index.html and the same header/language switcher.
+DESIGN, DYNAMIC INTERACTIVITY & QUALITY
+• Light, clean, modern aesthetic with soft accent colors (e.g., teal/emerald and slate), smooth scroll, active section highlighting in the sticky navbar, and subtle hover/reveal transitions that respect prefers-reduced-motion.
+• Interactive semester filter tabs in the Completed Subjects section.
+• Semantic HTML (header, nav, main, section, article, footer), one h1 per page, skip-to-content link, visible keyboard focus rings, contrast >= 4.5:1.
+• Fully responsive at 360px, 768px, and 1440px with a mobile burger menu (aria-label, aria-expanded) below 768px.
+DOCUMENTATION FILES
+• Generate README.md (overview, local dev/build commands, static deployment guide, and licenses) and AGENTS.md (architecture rules, conventions, and acceptance criteria).
 ```
 
 ### 5.2 Clean-up of the generated code
@@ -269,11 +359,11 @@ looked.
 
 | Looked for | What I found and removed |
 | --- | --- |
-| Unused code | |
-| Placeholder text | |
-| Fabricated claims | |
-| Exposed secrets | |
-| Unnecessary packages | |
+| Unused code | Checked src/ and index.html manually and via browser DevTools; removed default starter CSS rules and unused boilerplate imports, and added the missing import './style.css' in src/main.js so Tailwind styles compile cleanly |
+| Placeholder text | Searched the codebase (Ctrl+F / grep) for "Lorem", "placeholder", "TODO", and "example.com"; replaced the temporary avatar placeholder with public/images/profile.jpg (or .png) and verified that all visible text uses real personal facts and complete KK/RU/EN translations |
+| Fabricated claims | Audited every section (about, subjects, interests, books, music, achievements, projects, plans, contact) line-by-line against the prompt facts; removed any unrequested descriptive filler and verified all 24 KBTU course codes, UNT score (126), English B1 level, and GitHub/YouTube/LinkedIn URLs are factual |
+| Exposed secrets | Inspected the project root and searched for .env, API_KEY, SECRET, TOKEN, and SUPABASE; confirmed none found—no .env files, API keys, or private credentials exist in the repository. Also removed third-party bolt.new Open Graph meta tags (og:image, twitter:image) from <head> to eliminate external dependencies. |
+| Unnecessary packages | Unspected package.json and package-lock.json; confirmed none found—only vite, tailwindcss, and @tailwindcss/vite are installed as devDependencies, with zero runtime third-party libraries, UI frameworks, or icon CDNs |
 
 ---
 
@@ -286,23 +376,26 @@ first four each at least once. Use the columns of your three languages.
 
 | Element | Kind | Kazakh | Russian | English |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
+| Page <title> (index.html) | metadata | Ақниет Барахан — ҚБТУ Ақпараттық жүйелер студент | Акниет Барахан — Студентка Информационных систем КБТУ | Akniet Barakhan — Information Systems Student at KBTU
+| Meta description (index.html) | metadata | Ақниет Бараханның жеке портфолиосы: ҚБТУ-да оқыған пәндері, жобалары, жетістіктері және байланыс деректері. | Личное портфолио Акниет Барахан: пройденные дисциплины в КБТУ, проекты, достижения и контакты. | Personal portfolio of Akniet Barakhan, Information Systems student at KBTU (SITE): projects, courses, achievements and contacts. |
+| Navigation link: Projects | navigation | Жобалар | Проекты | Projects |
+| Navigation link: Subjects | navigation | Пәндер	| Дисциплины | Subjects |
+| Hero CTA button | button | Жобаларды көру | Смотреть проекты | View projects |
+| Copy email button | button | Поштаны көшіру | Скопировать почту | Copy e-mail |
+| Clipboard copy success status (aria-live) | validation | Электрондық пошта көшірілді | Электронная почта скопирована | E-mail copied |
+| Clipboard copy fallback error (aria-live) | validation | Көшіру сәтсіз аяқталды, мекенжайды қолмен таңдаңыз | Не удалось скопировать, выделите адрес вручную | Copy failed, select the address manually |
+| Hero subtitle (#home) | content | ҚБТУ (АТжИМ) Ақпараттық жүйелер мамандығының студенті | Студентка специальности «Информационные системы» КБТУ (ШИТиИ) | Information Systems Student at KBTU (SITE) |
+| UNT Achievement (#achievements) | content | Ұлттық бірыңғай тестілеуден (ҰБТ) 126 балл жинадым | Набрала 126 баллов на Едином национальном тестировании (ЕНТ) | Scored 126 points on the Unified National Testing (UNT) |
+
 
 ### 6.2 Review and encoding
 
 | | |
 | --- | --- |
-| How I reviewed the translations (and which tools assisted) | |
-| How the switch keeps the visitor on the same page | |
-| `lang` attribute per language | |
-| UTF-8 and Kazakh letters checked on the deployed site | |
+| How I reviewed the translations (and which tools assisted) | Initial translations were generated with AI assistance (Bolt.new / LLM) and then manually reviewed and edited line-by-line by me (a native Kazakh and Russian speaker). I corrected university terminology (e.g., ҚБТУ, АТжИМ / ШИТиИ, ҰБТ), verified all 24 official KBTU course names against my academic transcript, and kept original Kazakh book titles (Ақ Боз Үй, Қаныш және Ғылыми майдан, Гауһар тас, Атау кере) accurate across all three locales |
+| How the switch keeps the visitor on the same page | The header language switcher (KK / RU / EN) runs entirely client-side via src/i18n.js without reloading the page or changing the URL path. It updates [data-i18n] text nodes and [data-i18n-attr] attributes in place, preserves the current window.scrollY position and active URL #hash anchor, sets aria-pressed="true" on the active button, and persists the choice in localStorage under key "lang" (wrapped in try/catch) |
+| `lang` attribute per language | src/i18n.js dynamically sets document.documentElement.lang to "kk" for Kazakh, "ru" for Russian, and "en" for English immediately on load and upon every switcher click, updating both index.html and privacy.html |
+| UTF-8 and Kazakh letters checked on the deployed site | Both index.html and privacy.html declare <meta charset="UTF-8" /> at the top of <head>, and all source files are saved in UTF-8 without BOM. After building and deploying, I inspected the live site in Chrome and verified that all specific Kazakh Cyrillic characters (ә, ғ, қ, ң, ө, ұ, ү, һ, і — e.g., in Ақниет, ҚБТУ, ҰБТ, Ғылыми, Гауһар, Бөкей) and Russian Cyrillic strings render cleanly using the system font stack with zero mojibake or missing glyph boxes |
 
 ---
 
