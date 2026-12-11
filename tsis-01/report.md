@@ -119,7 +119,7 @@ is optional: a question you asked me, and the answer, if any.
 | CP2 Design | 2026-12-11 | 0d07af6 | | §4 written: architecture, sitemap, wireframes, component and sequence diagrams, i18n design |
 | CP3 Prototype | 2026-12-11 | 9c9ae55 | | First complete AI-generated site committed in `site/` with KK/RU/EN support and all sections |
 | CP4 Quality | 2026-12-11 | b8eec75 | | Code clean-up (§5.2), CSS entry import fix, real profile photo, and §5–§6 documentation |
-| CP5 Launch | | | | Deployed to Vercel over HTTPS, mobile jitter fix (`ui.js`), §7–§10 report, `ai-evidence.md`, and release tag |
+| CP5 Launch | 2026-12-11 | be7779d | | Deployed to Vercel over HTTPS, mobile jitter fix (`ui.js`), §7–§10 report, `ai-evidence.md`, and release tag |
 
 ---
 
@@ -528,8 +528,8 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | | |
 | --- | --- |
-| Public URL (https://…) | `https://vercel.app` |
-| Final commit | `` |
+| Public URL (https://…) | `https://akniet-barakhan.vercel.app/` |
+| Final commit | `be7779d` |
 | Release tag | `tsis-01-release` |
 | Launch date | 2026-12-11 |
 | Hosting limitations | Originally planned for InfinityFree, but deployed to Vercel static edge hosting (`dist/` bundle) due to faster provisioning and instant automatic TLS/HTTPS certificates without manual SSL activation delays. Static-only execution (no server-side PHP/Node runtime), which fully matches our zero-backend architecture. |
