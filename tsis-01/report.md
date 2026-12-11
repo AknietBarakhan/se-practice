@@ -132,11 +132,20 @@ language version exists (`n/a` for an image without text).
 
 | Item | kk | ru | en | Source and owner | Licence or permission |
 | --- | --- | --- | --- | --- | --- |
-| | | | | | |
-| | | | | | |
-| | | | | | |
-| | | | | | |
-| | | | | | |
+| Home / hero text (name, one-line intro) | yes | yes | yes | Written by me | mine |
+| About: KBTU, major, previous high school | yes | yes | yes | Written by me from my own facts | mine |
+| Interests, hobbies and extracurricular activities | yes | yes | yes  | Written by me | mine |
+| Achievements and completed subjects (descriptions only, no files) | yes | yes | yes | Written by me from my own record | Mine |
+| Projects section (title, description, technologies, link)	| yes | yes | yes | My own projects, <TODO: names> | Mine; code links point to my own repositories |
+| Future study and career plans | yes | yes	| yes | Written by me | Mine |
+| Contact section | yes | yes | yes | My own professional e-mail and my own GitHub/LinkedIn profiles | Mine |
+| Privacy statement | yes | yes | yes | Written by me | Mine |
+| Profile photograph | n/a | n/a | n/a | Photo of me, taken by a friend, compressed | Mine; if taken by someone else, their permission is yes |
+| Project screenshots | n/a | n/a | n/a | Screenshots of my own work | Mine |
+| Icons (menu, social, language) | n/a | n/a	| n/a | <TODO: icon set, e.g. Lucide>	<TODO: its licence, e.g. MIT/ISC>; attribution in site/README.md |
+| Fonts | n/a	| n/a | n/a | <TODO: system fonts, or a self-hosted font> | <TODO: e.g. SIL OFL 1.1> | 
+| CSS framework (Tailwind CSS) | n/a | n/a | n/a | Tailwind Labs	| MIT; listed in site/README.md |
+| External links (GitHub, LinkedIn, project repos) | n/a | n/a | n/a | Profiles and repositories owned by me | Mine |
 
 ### 3.2 Personal details
 
@@ -144,26 +153,36 @@ language version exists (`n/a` for an image without text).
 
 | Detail | Decision | Why |
 | --- | --- | --- |
-| | | |
-| | | |
-| | | |
-| | | |
-| | | |
+| Name (as I want to be shown) | public	| Needed so visitors know whose portfolio it is | 
+| Profile photograph (of me)	| public	| My own photo, chosen by me; visitors expect a face on a personal site |
+| University, faculty and major (KBTU SITE) | public | Core content required for the site; not sensitive |
+| Previous high school №39 lyceum | public | Required content; school names are public information |
+| Interests, hobbies, extracurricular activities | public | Intended for sharing; nothing sensitive included |
+| Achievements and completed subjects (text descriptions) | public | Accurate descriptions without grades or files | 
+| Professional e-mail address | public | The contact method; a dedicated address, not my main personal one |
+| GitHub / LinkedIn profile links | public | Professional profiles I control | 
+| Student ID | omitted | Private identifier; must not appear in site/ or in the URL |
+| Phone number | omitted | Not needed for contact; would expose me to spam and calls |
+| Home address | omitted | Safety risk with no benefit to visitors |
+| Grades, transcript, GPA | omitted | Private academic data |
+| Certificate files, ID card, documents | omitted | Documents contain identifiers; achievements are described in text only |
+| Date of birth | omitted | Not needed; helps identity theft |
+| Names and photos of other people | omitted	| I have no permission; if I add any later, I will ask first and record it here |
 
 ### 3.3 Privacy and ethical risks
 
 | Risk | What could go wrong on my site | What I did about it |
 | --- | --- | --- |
-| Oversharing | | |
-| Copyright | | |
-| False claims | | |
-| Bias in generated text | | |
-| Account security | | |
+| Oversharing | I could publish my student ID, phone, address, grades or documents by accident, for example in a generated text, an image's metadata or the subdomain name | Classified every detail in §3.2; chose a subdomain without my ID; compressed images and stripped their metadata; ran the provided checker on site/ before every checkpoint; read all AI-generated text before publishing |
+| Copyright | An AI-generated or downloaded image, icon, font or code fragment could carry a licence I do not respect. | Used only my own photos and screenshots; icons, fonts and Tailwind come with open licences listed in site/README.md and §3.1; no logos or stock images with unclear rights | 
+| False claims	| The AI could invent or exaggerate an achievement, skill or project, and I own every claim on the site.	| I wrote the facts myself and gave them to the AI as input; I checked each generated sentence against my real record and removed anything I cannot prove or explain at the defence |
+| Bias in generated text | Generated text or translations could use stereotypes, a wrong tone, or Kazakh/Russian that sounds unnatural or is wrong. | Reviewed all three languages myself; proofread Kazakh and Russian carefully (backlog item, iteration 2); kept the wording neutral and factual | 
+| Account security. | The InfinityFree, Bolt.new, GitHub or e-mail account could be hijacked, or credentials could leak into the repository. | Unique passwords and two-factor authentication where available; no keys, passwords or .env in the repository; the site is static with no login or backend; HTTPS enforced | 
 
 ### 3.4 Contact method
 
 <!-- The method, and why it exposes no unnecessary personal data. Write below this line -->
-
+The Contact section shows a dedicated professional e-mail address and links to my GitHub and LinkedIn profiles. There is no phone number, no home address and no contact form with a backend. This exposes nothing unnecessary: visitors can reach me through channels I chose and control, I collect no data from visitors, and the address is separate from my main personal and university accounts. The remaining risk is spam to the public e-mail address, which I accept and can handle by changing the address
 ---
 
 ## 4. Task 3 — software design and UML
