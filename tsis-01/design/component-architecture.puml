@@ -1,0 +1,36 @@
+@startuml
+title Components of the personal website (static)
+package "Browser" {
+  [index.html\n(sections: Home, About, Interests,\nAchievements, Projects, Plans, Contact)] as Index
+  [privacy.html] as Privacy
+  [Navigation + burger menu] as Nav
+  [Language switcher\n(KK / RU / EN)] as Switch
+  [i18n.js] as I18n
+  [styles (Tailwind CSS)] as CSS
+  database "localStorage\n(lang only)" as LS
+}
+package "Hosting: InfinityFree (static files, HTTPS)" {
+  folder "translations" {
+    [kk.json] as KK
+    [ru.json] as RU
+    [en.json] as EN
+  }
+  folder "assets" {
+    [images\n(compressed, no metadata)] as Img
+    [icons (Lucide, ISC)] as Icons
+  }
+}
+Index --> Nav
+Index --> Switch
+Privacy --> Nav
+Privacy --> Switch
+Switch --> I18n : setLanguage()
+I18n --> LS : read / write "lang"
+I18n --> KK : fetch
+I18n --> RU : fetch
+I18n --> EN : fetch
+Index --> CSS
+Privacy --> CSS
+Index --> Img
+Index --> Icons
+@enduml

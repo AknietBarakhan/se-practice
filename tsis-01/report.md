@@ -191,29 +191,41 @@ The Contact section shows a dedicated professional e-mail address and links to m
 ### 4.1 Sitemap and wireframes
 
 ```text
-(paste here)
+Site (https://<subdomain>)
+├── index.html  (single long page, sections reachable by menu anchors)
+│   ├── #home          hero: name, photo, intro, buttons
+│   ├── #about         KBTU, major, previous high school
+│   ├── #interests     interests, hobbies, extracurricular activities
+│   ├── #achievements  achievements and learning portfolio
+│   ├── #projects      project cards
+│   ├── #plans         future study and career plans
+│   └── #contact       professional e-mail, GitHub, LinkedIn
+├── privacy.html       privacy statement
+├── translations/      kk.json, ru.json, en.json
+└── assets/            compressed images, icons
+Every page: header with menu + language switcher (KK / RU / EN), footer with link to privacy.html
 ```
 
 | Wireframe | File in `design/` |
 | --- | --- |
-| Desktop | |
-| Mobile | |
+| Desktop | wireframe-desktop.png (source: wireframe-desktop.puml, PlantUML salt) |
+| Mobile | wireframe-mobile.png (source: wireframe-mobile.puml, PlantUML salt) |
 
 ### 4.2 Diagrams
 
 | Diagram | Kind | File in `design/` |
 | --- | --- | --- |
-| Behaviour | use-case or sequence | |
-| Structure | component or class | |
+| Behaviour | sequence | sequence-language-switch.puml (+ .png) |
+| Structure | component | component-architecture.puml (+ .png) |
 
 ### 4.3 Architecture
 
 | | |
 | --- | --- |
-| Page or component structure | |
-| Navigation | |
-| Language switching | |
-| Storage | |
+| Page or component structure | Static site: index.html with seven sections and a separate privacy.html. Shared components on every page: header with navigation and language switcher, footer. Styling with Tailwind CSS; one small i18n.js script; no backend and no database |
+| Navigation | A menu in the header links to the section anchors (#about, #projects, ...) and to privacy.html; on mobile it collapses into a burger menu. Every section is reachable in at most 2 clicks (NFR-02) |
+| Language switching | Three translation files (kk.json, ru.json, en.json) with identical keys. Each text element carries a data-i18n="key" attribute. i18n.js picks the language (saved choice, else browser language if kk/ru/en, else en), fetches the JSON file, fills the texts, and sets <html lang>, the page title and alt texts, without reloading the page |
+| Storage | Only the browser's localStorage key lang (the chosen language). No cookies, no server-side storage, no personal data collected |
 
 ### 4.4 Design decisions
 
@@ -221,8 +233,9 @@ At least two.
 
 | # | Decision | Alternative considered | Trade-off |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | Static site with JSON translation files, switched in the browser by i18n.js. | Three separate copies of every page (/kk/, /ru/, /en/) or a PHP backend. | Single markup and easy maintenance (NFR-07) and no backend to secure, but the text appears after a short script step and needs JavaScript; three static copies would work without JavaScript and be better for search engines, but would triple the files and the risk of the versions drifting apart. | 
+| 2 | One long page with section anchors plus one separate privacy page. | A separate HTML page for every section. | Fewer files, faster to scroll through on mobile and every section within 2 clicks, but a long page is heavier to load and anchors are less tidy for sharing individual sections than separate URLs. | 
+| 3 | No login, no contact form with backend; contact via e-mail and profile links. | A login for a private section and a PHP contact form.	| Much smaller attack surface and no stored visitor data (NFR-04, NFR-05), but visitors must use their own mail program and I give up private content. | 
 
 ### 4.5 Reused components
 
@@ -231,7 +244,9 @@ is none.
 
 | Component | Where it is used | Licence |
 | --- | --- | --- |
-| | | |
+| Tailwind CSS	| Styling of all pages | MIT |
+| Lucide icons | Menu, social and language icons | ISC | 
+| System font stack	| All text (no font files) | Not applicable (fonts of the visitor's system) | 
 
 ---
 
