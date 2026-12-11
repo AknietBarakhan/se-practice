@@ -28,12 +28,12 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Target audience | |
-| User goals | |
-| Scope | |
-| Constraints | |
-| Risks | |
-| Exclusions | |
+| Target audience | Employers/interns recruiters, KBTU lecturers and classmates, and anyone who finds my portfolio online |
+| User goals | Quickly learn who I am, what I study and build, how to contact me; read the site in the language they prefer (kk / ru / en); use it comfortably on a phone |
+| Scope | A multilingual personal website: Home, About (KBTU, major, high school), Interests and hobbies, Achievements and learning portfolio, Projects, Future plans, Contact, Privacy statement |
+| Constraints | Zero budget; individual work; three complete languages; no student ID, phone, home address, grades or document files published |
+| Risks | Machine-translated Kazakh with errors; accidental publication of personal data; AI-generated code I cannot explain at the defence |
+| Exclusions | No login or user accounts, no database, no backend, no comments, no blog engine, no payments, no analytics or third-party trackers, no photographs of other people |
 
 ### 2.2 Requirements
 
@@ -41,26 +41,29 @@ At least 8 functional requirements:
 
 | ID | Functional requirement |
 | --- | --- |
-| FR-01 | |
-| FR-02 | |
-| FR-03 | |
-| FR-04 | |
-| FR-05 | |
-| FR-06 | |
-| FR-07 | |
-| FR-08 | |
+| FR-01 | The site provides a language switcher (KK / RU / EN) on every page; all visible text, including the page title and alt texts, changes to the selected language |
+| FR-02 | The site remembers the visitor's language choice between visits and, on a first visit, picks the browser language if it is kk, ru or en (default: en) |
+| FR-03 | The About section presents my education at KBTU (university, faculty, major) and my previous high school |
+| FR-04 | The site presents my interests, hobbies and extracurricular activities |
+| FR-05 | The site presents my achievements and the subjects I completed (learning portfolio), each with an accurate description and without grades or certificate files |
+| FR-06 | The Projects section lists each project with a title, short description, technologies used and a link |
+| FR-07 | The site describes my future study and career plans |
+| FR-08 | The Contact section offers a professional e-mail and links to GitHub / LinkedIn; it shows no phone number or home address |
+| FR-09 | A short privacy statement page explains what the site publishes, that it collects no personal data and uses no trackers |
+| FR-10 | A navigation menu (collapsing into a burger menu on mobile) lets the visitor reach every section from every page |
 
 At least 6 non-functional requirements. **Quality:** responsiveness, usability, accessibility,
 privacy, security, performance, maintainability: all seven covered between them.
 
 | ID | Quality | Non-functional requirement (measurable) |
 | --- | --- | --- |
-| NFR-01 | | |
-| NFR-02 | | |
-| NFR-03 | | |
-| NFR-04 | | |
-| NFR-05 | | |
-| NFR-06 | | |
+| NFR-01 | responsiveness | The layout works without horizontal scrolling and without overlapping elements at 360, 768 and 1440 px widths |
+| NFR-02 | usability | Any section is reachable in at most 2 clicks from any page; the language switcher is visible in the header on all pages without scrolling |
+| NFR-03 | accessibility | Lighthouse Accessibility score ≥ 90; text contrast ≥ 4.5:1; every image has an alt text in the current language; the whole site is usable with the keyboard only; <html lang> matches the selected language |
+| NFR-04 | privacy | The published site contains no student ID, phone number, home address, grades or document files, and no third-party trackers or cookies; the provided checker reports zero findings |
+| NFR-05 | security | The site is served over HTTPS only (HTTP redirects to HTTPS); the repository contains no keys, passwords, .env or hosting credentials; external links use rel="noopener noreferrer"; no user input is stored or executed |
+| NFR-06 | performance | Lighthouse Performance ≥ 85 on mobile; total page weight ≤ 2 MB per page; images compressed; site/ ≤ 25 MB |
+| NFR-07 | maintainability | All translations live in separate files (kk, ru, en) with identical key sets; site/README.md and AGENTS.md describe structure, run and deploy steps; no text hard-coded in the markup of a page |
 
 ### 2.3 User stories and acceptance criteria
 
@@ -68,23 +71,25 @@ At least 6 stories:
 
 | ID | As a … I want … so that … |
 | --- | --- |
-| US-01 | |
-| US-02 | |
-| US-03 | |
-| US-04 | |
-| US-05 | |
-| US-06 | |
+| US-01 | As a Kazakh-speaking visitor, I want to read the site in Kazakh so that I understand everything in my own language |
+| US-02 | As a recruiter, I want to see the owner's education, major and projects on the first screens so that I can quickly judge their background |
+| US-03 | As a visitor on a phone, I want a layout that fits my screen so that I can read without zooming or sideways scrolling |
+| US-04 | As an employer, I want a safe contact method so that I can reach the owner without the site exposing private data |
+| US-05 | As a visitor with a disability, I want to navigate by keyboard and have readable contrast so that I can use the site independently |
+| US-06 | As a privacy-conscious visitor, I want a privacy statement so that I know what the site publishes and collects |
+| US-07 | As the site owner, I want translations kept in separate files so that I can fix or add a language without touching the layout |
 
 At least one criterion per story, in Given / When / Then:
 
 | ID | Story | Given | When | Then |
 | --- | --- | --- | --- | --- |
-| AC-01 | US-01 | | | |
-| AC-02 | US-02 | | | |
-| AC-03 | US-03 | | | |
-| AC-04 | US-04 | | | |
-| AC-05 | US-05 | | | |
-| AC-06 | US-06 | | | |
+| AC-01 | US-01 | I open the site in any language | I choose "KK" in the switcher | all visible texts on the page are in Kazakh, and the choice is still Kazakh after reloading the page |
+| AC-02 | US-02 | I open the home page | I look at the first screens and the menu | I see the university, major and project list, and every section is reachable in at most 2 clicks |
+| AC-03 | US-03 | I open the site at a 360 px wide screen | I scroll through all pages | there is no horizontal scrolling, text is readable without zoom and the menu is a working burger menu |
+| AC-04 | US-04 | I open the Contact section | I look for ways to reach the owner | I find a professional e-mail and GitHub links, and no phone number or home address is shown |
+| AC-05 | US-05 | I use only the keyboard (Tab, Enter) | I move through the menu, switcher and links | every interactive element gets a visible focus and can be activated; Lighthouse Accessibility ≥ 90 |
+| AC-06 | US-06 | I open the Privacy page in any language | I read it | it states what is published, that no personal data is collected and no trackers are used |
+| AC-07 | US-07 | The three translation files exist | I compare their keys	| the key sets are identical and no page text is hard-coded in the markup |
 
 ### 2.4 Backlog
 
@@ -92,9 +97,16 @@ At least one criterion per story, in Given / When / Then:
 
 | Item | Stories / requirements | Priority | Iteration | Status |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
+| Page skeleton, navigation, responsive layout | US-02, US-03, FR-10, NFR-01 | must | 1 | todo |
+| i18n engine + EN/RU/KK translation files, switcher, saved choice | US-01, US-07, FR-01, FR-02, NFR-07 | must | 1	| todo |
+| About, Interests, Achievements, Projects, Plans content | US-02, FR-03–FR-07 | must | 1 | todo |
+| Contact section (e-mail, GitHub, LinkedIn)	| US-04, FR-08, NFR-04 | must	| 1 | todo |
+| Deploy to InfinityFree over HTTPS	NFR-05 | must | 1 |todo |
+| Privacy statement page	| US-06, FR-09	| should	| 2 | todo |
+| Accessibility pass (contrast, alt texts, focus, lang) | US-05, NFR-03 | should | 2 | todo |
+| Performance pass (image compression, page weight) | NFR-06 | should	| 2 | todo |
+| Proofread Kazakh and Russian translations | US-01, FR-01 | should | 2 | todo |
+| Animations and dark mode | — | could | 2 | todo |
 
 ### 2.5 Checkpoints
 
@@ -103,7 +115,7 @@ is optional: a question you asked me, and the answer, if any.
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | | | | |
+| CP1 Requirements | 2026-12-11 | 7a9afd9 | | §2 and §3 written: baseline, 10 FR, 7 NFR, 7 stories with AC, backlog |
 | CP2 Design | | | | |
 | CP3 Prototype | | | | |
 | CP4 Quality | | | | |
