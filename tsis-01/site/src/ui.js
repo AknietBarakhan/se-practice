@@ -11,25 +11,26 @@ export function setupHeader() {
       link.addEventListener('click', () => {
         mobileNav.classList.add('hidden')
         burger.setAttribute('aria-expanded', 'false')
+        burger.setAttribute('aria-label', 'Open menu')
       })
     )
   }
 
   const header = document.querySelector('header')
-  const body = document.body
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      const scrolled = !entry.isIntersecting
-      header.classList.toggle('bg-white/90', scrolled)
-      header.classList.toggle('backdrop-blur', scrolled)
-      header.classList.toggle('shadow-sm', scrolled)
-      header.classList.toggle('bg-white', !scrolled)
-      body.classList.toggle('pt-16', scrolled)
-    },
-    { rootMargin: '-1px 0px 0px 0px', threshold: 0 }
-  )
+  if (!header) return
+
   const sentinel = document.createElement('div')
-  document.body.prepend(sentinel)
+  sentinel.setAttribute('aria-hidden', 'true')
+  sentinel.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none'
+  document.body.append(sentinel)
+
+  const observer = new IntersectionObserver(([entry]) => {
+    const scrolled = !entry.isIntersecting
+    header.classList.toggle('bg-white/90', scrolled)
+    header.classList.toggle('backdrop-blur', scrolled)
+    header.classList.toggle('shadow-sm', scrolled)
+    header.classList.toggle('bg-white', !scrolled)
+  })
   observer.observe(sentinel)
 }
 
@@ -78,7 +79,7 @@ export function setupReveal() {
         }
       })
     },
-    { threshold: 0.12 }
+    { threshold: 0.05 }
   )
   els.forEach((el) => observer.observe(el))
 }

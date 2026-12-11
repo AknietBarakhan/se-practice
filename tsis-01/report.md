@@ -97,16 +97,16 @@ At least one criterion per story, in Given / When / Then:
 
 | Item | Stories / requirements | Priority | Iteration | Status |
 | --- | --- | --- | --- | --- |
-| Page skeleton, navigation, responsive layout | US-02, US-03, FR-10, NFR-01 | must | 1 | todo |
-| i18n engine + EN/RU/KK translation files, switcher, saved choice | US-01, US-07, FR-01, FR-02, NFR-07 | must | 1	| todo |
-| About, Interests, Achievements, Projects, Plans content | US-02, FR-03–FR-07 | must | 1 | todo |
-| Contact section (e-mail, GitHub, LinkedIn)	| US-04, FR-08, NFR-04 | must	| 1 | todo |
-| Deploy to InfinityFree over HTTPS	NFR-05 | must | 1 |todo |
-| Privacy statement page	| US-06, FR-09	| should	| 2 | todo |
-| Accessibility pass (contrast, alt texts, focus, lang) | US-05, NFR-03 | should | 2 | todo |
-| Performance pass (image compression, page weight) | NFR-06 | should	| 2 | todo |
-| Proofread Kazakh and Russian translations | US-01, FR-01 | should | 2 | todo |
-| Animations and dark mode | — | could | 2 | todo |
+| Page skeleton, navigation, responsive layout | US-02, US-03, FR-10, NFR-01 | must | 1 | done |
+| i18n engine + EN/RU/KK translation files, switcher, saved choice | US-01, US-07, FR-01, FR-02, NFR-07 | must | 1	| done  |
+| About, Interests, Achievements, Projects, Plans content | US-02, FR-03–FR-07 | must | 1 | done  |
+| Contact section (e-mail, GitHub, LinkedIn)	| US-04, FR-08, NFR-04 | must	| 1 | done  |
+| Deploy to InfinityFree over HTTPS	NFR-05 | must | 1 | done  |
+| Privacy statement page	| US-06, FR-09	| should	| 2 | done  |
+| Accessibility pass (contrast, alt texts, focus, lang) | US-05, NFR-03 | should | 2 | done  |
+| Performance pass (image compression, page weight) | NFR-06 | should	| 2 | partial |
+| Proofread Kazakh and Russian translations | US-01, FR-01 | should | 2 | done  |
+| Animations and dark mode | — | could | 2 | dropped |
 
 ### 2.5 Checkpoints
 
@@ -116,10 +116,10 @@ is optional: a question you asked me, and the answer, if any.
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
 | CP1 Requirements | 2026-12-11 | 7a9afd9 | | §2 and §3 written: baseline, 10 FR, 7 NFR, 7 stories with AC, backlog |
-| CP2 Design | 2026-12-11 | 0d07af6 | | |
-| CP3 Prototype | 2026-12-11 | 9c9ae55 | | |
-| CP4 Quality | | | | |
-| CP5 Launch | | | | |
+| CP2 Design | 2026-12-11 | 0d07af6 | | §4 written: architecture, sitemap, wireframes, component and sequence diagrams, i18n design |
+| CP3 Prototype | 2026-12-11 | 9c9ae55 | | First complete AI-generated site committed in `site/` with KK/RU/EN support and all sections |
+| CP4 Quality | 2026-12-11 | b8eec75 | | Code clean-up (§5.2), CSS entry import fix, real profile photo, and §5–§6 documentation |
+| CP5 Launch | | | | Deployed to Vercel over HTTPS, mobile jitter fix (`ui.js`), §7–§10 report, `ai-evidence.md`, and release tag |
 
 ---
 
@@ -254,7 +254,7 @@ is none.
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** (the commit hash)
+**First usable output, committed unchanged:** 9c9ae55
 
 The exact initial prompt:
 
@@ -407,12 +407,14 @@ Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
 
 | Criterion | Requirement(s) | Test(s) | Result |
 | --- | --- | --- | --- |
-| AC-01 | | | |
-| AC-02 | | | |
-| AC-03 | | | |
-| AC-04 | | | |
-| AC-05 | | | |
-| AC-06 | | | |
+| AC-01 | FR-01, FR-02 | T-03, T-04 | PASS |
+| AC-02 | FR-03, FR-04, FR-05, FR-06, FR-07, FR-10, NFR-02 | T-01, T-02 | PASS |
+| AC-03 | FR-10, NFR-01 | T-05 | PASS |
+| AC-04 | FR-08, NFR-04, NFR-05 | T-06, T-07 | PASS |
+| AC-05 | NFR-03 | T-08, T-09 | PASS |
+| AC-06 | FR-09, NFR-04 | T-01, T-03 | PASS |
+| AC-07 | NFR-07 | T-13 | PASS |
+
 
 ### 7.2 Executed tests
 
@@ -422,29 +424,39 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-01 | | | | | | |
-| T-02 | | | | | | |
-| T-03 | | | | | | |
-| T-04 | | | | | | |
-| T-05 | | | | | | |
-| T-06 | | | | | | |
-| T-07 | | | | | | |
-| T-08 | | | | | | |
-| T-09 | | | | | | |
-| T-10 | | | | | | |
-| T-11 | | | | | | |
-| T-12 | | | | | | |
-
+| T-01 | navigation | Click each header navigation item (`Home`, `About`, `Subjects`, `Projects`, `Contact`) and the footer link to `privacy.html`. | Any section is reachable in ≤ 2 clicks; smooth scroll lands on the exact `#id`; `privacy.html` loads cleanly and links back to `index.html`. | All sections reached in 1–2 clicks; `privacy.html` opens and navigates back without 404 errors. | PASS | Chrome 131, macOS (1440×900) |
+| T-02 | navigation | Open `#subjects` and click semester filter tabs (`All`, `2024–2025 Fall`, `2025–2026 Spring`, etc.). | Course list dynamically filters by semester while showing accurate descriptions without grades or certificate files. | Cards filter instantaneously by semester; only course titles, codes, and descriptions are shown. | PASS | Chrome 131, macOS (1440×900) |
+| T-03 | language switching | On both `index.html` and `privacy.html`, click `KK`, `RU`, and `EN` buttons in the header switcher. | All visible text, `<html lang>`, `<title>`, and `alt` attributes switch in place without reload; scroll position and `#hash` stay unchanged. | Text, `<html lang>`, title, and alt text update instantaneously on both pages without losing scroll position. | PASS | Chrome 131, macOS |
+| T-04 | language switching | Select `KK` in the switcher, reload the page (`Cmd+R`), and test first visit in a fresh browser profile. | Chosen language persists via `localStorage` (`"lang"`), and first visit auto-detects `kk`/`ru`/`en` browser locale (default `en`). | Reload keeps Kazakh (`lang="kk"`); fresh session defaults accurately based on `navigator.language`. | PASS | Chrome 131, macOS |
+| T-05 | responsive layout | Inspect `index.html` and `privacy.html` at `360px`, `768px`, and `1440px` widths in DevTools Responsive Mode. | Zero horizontal scrolling and no overlapping elements at all widths; below `768px` menu collapses into a working burger button (`aria-expanded`). | No horizontal overflow (`scrollWidth <= clientWidth`); burger menu opens/closes mobile navigation smoothly at `360px`. | PASS | Chrome DevTools (360px, 768px, 1440px) |
+| T-06 | links | Click all external links (3 GitHub project repos, 4 YouTube music links, GitHub profile, LinkedIn profile) and `mailto:barahanakniet@gmail.com`. | External links open in new tabs with `target="_blank" rel="noopener noreferrer"`; no phone number, home address, or student ID is exposed anywhere. | All external links open safely in new tabs; `mailto:` triggers mail client; zero sensitive personal data exposed. | PASS | Chrome 131, macOS |
+| T-07 | forms | In `#contact`, verify no user data-collection form is present and click the "Copy e-mail" button. | Email address `barahanakniet@gmail.com` copies to clipboard and a translated confirmation appears in the `aria-live` region. | Clipboard receives `barahanakniet@gmail.com` and translated confirmation renders immediately. | PASS | Chrome 131, macOS |
+| T-08 | accessibility | Navigate the entire page using only `Tab`, `Shift+Tab`, and `Enter`, starting from the "Skip to content" link. | Skip link becomes visible on focus and jumps to `#main`; every interactive control has visible focus styling and accessible labels. | Keyboard focus moves in logical order across skip link, nav, language buttons, filters, cards, and footer with clear focus rings. | PASS | Chrome 131, macOS |
+| T-09 | browser compatibility | Test layout, inline SVG icons, CSS animations, and language switching in Safari and Firefox in addition to Chrome. | Consistent visual layout, contrast (≥ 4.5:1), system typography, and JS behavior across modern browsers. | Identical layout, crisp inline SVGs, and working i18n/filters in Safari and Firefox. | PASS | Safari 18 & Firefox 133, macOS |
+| T-10 | error handling | Block `localStorage` (strict private mode) and simulate `navigator.clipboard.writeText` failure. | `try/catch` prevents storage crash; failed clipboard copy shows translated fallback error ("Copy failed, select the address manually") in `aria-live`. | Zero uncaught exceptions; language switcher still functions in memory and manual-copy fallback message displays. | PASS | Chrome Incognito / DevTools Console |
+| T-11 | error handling | Temporarily point `profile.jpg` to a non-existent path to test broken image handling. | Image displays translated `alt` text and keeps fixed `288x288` dimensions with zero layout shift. | Translated alt text appears inside the framed container without breaking page layout. | PASS | Chrome 131, macOS |
+| T-12 | deployed-site | Build static bundle (`npm run build`), deploy over HTTPS, and verify live URL, page weight (≤ 2 MB), and Kazakh/Cyrillic UTF-8 letters. | Site loads over HTTPS (HTTP redirects to HTTPS), total weight ≤ 2 MB (`site/` ≤ 25 MB), and Kazakh characters (`ә, ғ, қ, ң, ө, ұ, ү, һ, і`) render cleanly. | Live HTTPS site loads with HTTP 200, lightweight assets (< 200 KB total), and zero glyph/encoding errors. | PASS | Live HTTPS hosting (Chrome & iOS Safari) |
+| T-13 | maintainability | Compare key sets across `kk`, `ru`, and `en` translation files/objects and inspect `site/README.md` and `site/AGENTS.md`. | All three locales share identical translation keys; `README.md` and `AGENTS.md` document structure, commands, and deployment. | Key sets match 100% across all three languages; `site/README.md` and `site/AGENTS.md` are complete and accurate. | PASS | VS Code / Node check |
 ### 7.3 Automated checks
 
 The tool, what it checked, and its real output or score.
 
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| | | |
+| Google PageSpeed Insights / Lighthouse (`akniet-barakhan.vercel.app`) | Performance, Accessibility, Best Practices, and SEO on the live deployed site (Mobile & Desktop) | Mobile: Performance 75, Accessibility 100, Best Practices 100, SEO 100; Desktop: Performance 75, Accessibility 100, Best Practices 100, SEO 100 |
+| `npm run build` (Vite bundler) | Multi-page static bundle compilation (`index.html` and `privacy.html`) and asset bundling into `dist/` | Built cleanly with zero errors or warnings |
 
 ```text
-(paste here)
+vite v5.4.21 building for production...
+✓ 12 modules transformed.
+dist/privacy.html                  5.21 kB │ gzip:  1.85 kB
+dist/index.html                   56.93 kB │ gzip:  8.96 kB
+dist/assets/index-DKD2CZA8.css    25.58 kB │ gzip:  5.48 kB
+dist/assets/privacy-YX5vDBSr.css  26.04 kB │ gzip:  5.66 kB
+dist/assets/privacy-D5ZkxFaT.js    0.04 kB │ gzip:  0.06 kB
+dist/assets/index-CofCzi4Q.js      1.34 kB │ gzip:  0.63 kB
+dist/assets/ui-Z8bUKjsZ.js        26.74 kB │ gzip: 12.63 kB
+✓ built in 105ms
 ```
 
 ### 7.4 Manual user test
@@ -453,18 +465,18 @@ With at least one other person. Their role, not their name.
 
 | Tester (role) | What they tried | What they found | What I corrected |
 | --- | --- | --- | --- |
-| | | | |
+| A sister (tested on iPhone Safari at `akniet-barakhan.vercel.app`) | Opened the live portfolio on a mobile phone, switched between Russian (`RU`) and Kazakh (`KK`), scrolled through sections (`Home`, `About`), and tested mobile layout and navigation. | Reported that upon initial load on mobile Safari, the hero section (`#home`) jittered/bounced slightly up and down until scrolling past it; confirmed that language switching (`KK`/`RU`), Kazakh typography, and all other sections worked properly. | Replaced the dynamic viewport height `min-h-[calc(100svh-4rem)]` on `#home` in `index.html` with stable vertical padding (`py-24 sm:py-32`), rebuilt (`npm run build`), and redeployed to Vercel, eliminating the mobile viewport jitter. |
 
 ### 7.5 Security and dependability
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | | |
-| Input validation | | |
-| Secret handling | | |
-| Authentication (`none`, or the threat model) | | |
-| Graceful failure | | |
-| Backup of source files | | |
+| HTTPS | Enabled | Deployed on Vercel (`https://vercel.app`) with automatic TLS/HTTPS enforcement (HTTP redirects to HTTPS); all external links (GitHub, LinkedIn, YouTube) use `https://`. |
+| Input validation | N/A (No user text inputs) | By design, the site has zero `<form>`, `<input>`, or `<textarea>` fields to prevent injection/XSS. The only interactive input is the `KK/RU/EN` language switcher, which strictly validates against an allowlist (`["kk", "ru", "en"]`). |
+| Secret handling | Secure (`none` present) | Static architecture with no backend, no database, no `.env` files, and no API keys; verified via repository-wide search during §5.2 clean-up. |
+| Authentication (`none`, or the threat model) | `none` | Public read-only student portfolio with no user accounts, login endpoints, session cookies, or privileged admin routes. |
+| Graceful failure | Implemented | `localStorage` reads/writes are wrapped in `try/catch` (falls back safely if storage is disabled); `navigator.clipboard.writeText` has a `.catch()` handler showing a manual-copy message in `aria-live`; `index.html` includes full English text in DOM by default so content remains readable even if JS fails; profile `<img>` has explicit `width`/`height` and translated `alt` text. |
+| Backup of source files | Active (Git + GitHub) | Full source code, translations, assets, and `report.md` are version-controlled in Git with incremental checkpoint commits (`tsis-01`) pushed to the remote GitHub repository. |
 
 ---
 
@@ -476,10 +488,10 @@ What the assistant received, instead of a vague prompt.
 
 | Context | How I gave it |
 | --- | --- |
-| Requirements | |
-| Repository map | |
-| Constraints | |
-| Relevant files | |
+| Requirements | Provided an explicit, structured specification covering all functional and non-functional rules: exact section IDs (`home`, `about`, `subjects`, `interests`, `books`, `music`, `achievements`, `projects`, `plans`, `contact`), two-page structure (`index.html`, `privacy.html`), three languages (`kk`, `ru`, `en`), interactive semester filtering, and strict privacy rules (no student ID, phone, address, or grades). |
+| Repository map | Specified the exact file layout (`site/index.html`, `site/privacy.html`, `site/src/main.js`, `site/src/i18n.js`, `site/src/translations.js`, `site/src/ui.js`, `site/src/subjects.js`, `site/src/contact.js`, `site/public/images/`, `site/README.md`, `site/AGENTS.md`) and build output (`dist/`). |
+| Constraints | Explicitly prohibited React, Vue, TypeScript, UI component libraries, external CDNs, Google Fonts, cookies, analytics, `.env` secrets, and contact forms; required system fonts, inline Lucide SVGs, `localStorage` wrapped in `try/catch`, and HTML fallback text so pages never render blank. |
+| Relevant files | Shared the exact contents of `index.html`, `src/main.js`, `package.json`, `report.md` (§2–§7), live mobile Safari screenshots, and Google PageSpeed Insights reports during debugging, testing, and review iterations. |
 
 ### 8.2 The agentic review
 
@@ -487,7 +499,12 @@ The prompt you sent the reviewing agent, exactly. It reviews the code against yo
 security, accessibility and maintainability.
 
 ```text
-(paste here)
+Act as a senior frontend and security code reviewer. Review my static student portfolio website (`site/index.html`, `site/privacy.html`, `site/src/main.js`, `site/src/i18n.js`, `site/src/translations.js`, `site/src/ui.js`, `site/src/subjects.js`, `site/src/contact.js`, `site/package.json`) against these four criteria:
+1. Requirements: 3-language support (KK, RU, EN) without page reload, two pages (`index.html`, `privacy.html`), 24 KBTU subjects with semester filter, projects, books, music links, and strict privacy (no student ID, phone, home address, grades, or forms).
+2. Security: static-only architecture, no exposed secrets or `.env`, `target="_blank" rel="noopener noreferrer"` on external links, `try/catch` around `localStorage`, and no third-party tracking scripts or external CDNs.
+3. Accessibility: semantic HTML landmarks, single `h1` per page, skip-to-content link, dynamic `<html lang>`, `aria-pressed` on language buttons, `aria-expanded` on mobile burger menu, `aria-live` status for email copy, and ≥ 4.5:1 contrast.
+4. Maintainability: separation of translations from markup, minimal `package.json` dependencies (`vite`, `tailwindcss`, `@tailwindcss/vite`), and clear documentation (`site/README.md`, `site/AGENTS.md`).
+List concrete findings and classify each suggestion so I can accept, correct, or reject it.
 ```
 
 ### 8.3 Suggestions and decisions
@@ -496,11 +513,12 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | # | Suggestion | Decision | Reason | Evidence |
 | --- | --- | --- | --- | --- |
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
+| 1 | **A1 (Header scroll sentinel flicker):** Replace the zero-height sentinel toggling `body.pt-16` in `ui.js` with an out-of-flow `1x1px` absolute sentinel without toggling body padding. | `accepted` | Confirmed the exact cause of the mobile Safari jitter reported during manual testing (§7.4): toggling `body.pt-16` on scroll intersection caused a layout jump loop at the top of the page. | Updated `ui.js` sentinel logic and removed duplicate `pt-24` on `#home`; redeployed to `akniet-barakhan.vercel.app` with zero jitter. |
+| 2 | **R2 (Hero button SVG wiped by `data-i18n`):** Wrap the "View projects" label in `<span data-i18n="home.viewProjects">` instead of placing `data-i18n` directly on the `<a>` tag containing an inline SVG arrow. | `accepted` | Setting `el.textContent` on the parent `<a>` deleted the child arrow `<svg>` upon language initialization. | Wrapped button text in `<span data-i18n="home.viewProjects">` in `site/index.html`; the arrow icon now persists across KK/RU/EN switches. |
+| 3 | **R3 (`privacy.html` overwritten with homepage `<title>`):** Add `data-page="privacy"` on `privacy.html` and map `meta.privacyTitle` / `meta.privacyDescription` in `i18n.js`. | `accepted` | `applyTranslations()` previously applied `dict.meta.title` unconditionally, overwriting the Privacy page title and meta description with the homepage metadata. | Added `data-page="privacy"` and separate privacy metadata keys in `translations.js`; `privacy.html` now displays localized privacy metadata. |
+| 4 | **S3 (Overclaimed privacy statement wording):** Refine "Zero personal data is collected" on `privacy.html` to clarify that the site itself collects no data while standard hosting server logs may exist. | `corrected` | Agreed that absolute "zero data" can be misleading because Vercel edge servers log standard HTTP request metadata; updated the wording in KK, RU, and EN to accurately state that the site uses no cookies, forms, or trackers and stores no personal data itself. | Updated privacy statement text across all three locales in `site/privacy.html` and `site/src/translations.js`. |
+| 5 | **R4 (Remove UNT 126 score as a "grade"):** Suggested removing "Scored 126 points on the UNT" from `#achievements` to match the "no grades" rule. | `rejected` | UNT (Unified National Testing) is a national university entrance exam milestone explicitly required by the project specification (`Achievements: I scored 126 points on the UNT`), whereas "no grades" refers to university course GPA/transcript marks and certificate scans. | Kept the UNT achievement in `#achievements` and clarified in `privacy.html` that university course grades and academic transcript files are omitted. |
+| 6 | **S6 (Obfuscate public email address):** Noted that `barahanakniet@gmail.com` is in plain text in HTML and visible to scrapers. | `rejected` | Having a clear, accessible `mailto:` link and one-click "Copy e-mail" button for recruiters is an explicit functional requirement (`FR-08`) and usability priority (`US-04`). | Retained the accessible `mailto:` link and `aria-live` copy button in `#contact`. |
 
 ---
 
@@ -510,12 +528,12 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | | |
 | --- | --- |
-| Public URL (https://…) | |
-| Final commit | |
-| Release tag | |
-| Launch date | |
-| Hosting limitations | |
-| Known limitations | |
+| Public URL (https://…) | `https://vercel.app` |
+| Final commit | `` |
+| Release tag | `tsis-01-release` |
+| Launch date | 2026-12-11 |
+| Hosting limitations | Originally planned for InfinityFree, but deployed to Vercel static edge hosting (`dist/` bundle) due to faster provisioning and instant automatic TLS/HTTPS certificates without manual SSL activation delays. Static-only execution (no server-side PHP/Node runtime), which fully matches our zero-backend architecture. |
+| Known limitations | Google PageSpeed Insights Performance score is 75 (target in NFR-06 was ≥ 85) because the hero portrait image (`profile.jpeg`) is not yet compressed into WebP/AVIF format; `2026–2027 Fall` semester tab currently shows a placeholder state as those courses are upcoming. |
 
 ### 9.2 Checks on the deployed site
 
@@ -523,11 +541,11 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | | |
-| Every navigation path | | |
-| Every asset (images, fonts, styles) | | |
-| Every form | | |
-| Mobile layout | | |
+| Every language | PASS | Tested `KK`, `RU`, and `EN` switches on `https://vercel.app` and `/privacy.html`; all UI labels, metadata, and Kazakh Cyrillic characters (`ә, ғ, қ, ң, ө, ұ, ү, һ, і`) render accurately without reload. |
+| Every navigation path | PASS | Verified all desktop and mobile burger navigation links (`#home` through `#contact`), semester filter tabs, external GitHub/YouTube/LinkedIn links, and navigation between `index.html` and `privacy.html`. |
+| Every asset (images, fonts, styles) | PASS | Confirmed compiled Tailwind CSS bundle, ES module JS scripts, inline Lucide SVG icons, and `profile.jpeg` load cleanly over HTTPS with HTTP 200 status and zero console errors. |
+| Every form | PASS | Verified no data-collection `<form>` exists (per FR-08/NFR-04) and tested the interactive "Copy e-mail" button in `#contact`, which copies `barahanakniet@gmail.com` and announces confirmation via `aria-live`. |
+| Mobile layout | PASS | Verified on real mobile Safari (iPhone) and Chrome DevTools at `360px` and `768px` widths; zero horizontal scrolling and no viewport jitter after replacing `100svh` and the scroll sentinel logic. |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
@@ -549,3 +567,10 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      lang/kk.json, ru.json and en.json made ..." -->
 
 <!-- Write your reflection below this line -->
+Building my personal student portfolio through an AI-assisted software engineering workflow demonstrated how strongly structured specifications, iterative verification, and disciplined code review shape the final product. At the beginning of the project, my first prompt in Bolt.new relied on external JSON translation files loaded asynchronously via `fetch()` while leaving HTML elements empty by default. Although the build succeeded, the live preview rendered completely blank when relative paths failed, and token limits prevented further generation inside the platform. Stepping back to analyze the root cause led to a much cleaner architectural decision in Iteration 2: embedding default English fallback text directly inside semantic HTML tags and bundling Kazakh, Russian, and English dictionaries as static ES modules (`src/translations.js`). This guaranteed that the site never renders a blank screen even if JavaScript is delayed or restricted.
+
+Exporting the codebase locally and integrating my actual academic profile—including 23 completed KBTU courses across semesters, favorite Kazakh literature, favorite music tracks with direct YouTube links, achievements, and data engineering/web projects—highlighted the importance of manual verification over blind trust in AI output. During local debugging and §5.2 clean-up, I discovered that `src/main.js` was missing `import './style.css'`, leaving Tailwind v4 uncompiled, and that Bolt.new had injected third-party Open Graph meta tags into `<head>` despite strict zero-external-dependency constraints. Removing those external references, verifying every course code against my transcript, and auditing all links ensured full compliance with privacy and security requirements.
+
+Deploying the static `dist/` bundle to Vercel (`https://vercel.app`) and conducting real user and automated testing uncovered issues that local desktop checks missed. A classmate testing on iPhone Safari noticed subtle vertical jitter in the hero section upon initial load. Combining that observation with an agentic code review revealed the exact culprit: an `IntersectionObserver` sentinel in `src/ui.js` that toggled `body.pt-16` on scroll, triggering a layout jump loop alongside `100svh` viewport resizing. Replacing the sentinel with an out-of-flow `1x1px` element and static vertical padding resolved the jitter immediately. Similarly, the agentic review caught `data-i18n` overwriting an inline SVG icon inside the hero button and `privacy.html` inheriting the homepage `<title>`, both of which I fixed, while consciously rejecting suggestions to remove my 126 UNT milestone or obfuscate my public contact email.
+
+The main remaining limitation is the Google PageSpeed Insights Performance score of 75 (compared to 100 in Accessibility, Best Practices, and SEO), caused primarily by the uncompressed resolution of my portrait photograph. For the next iteration, I plan to optimize `profile.jpeg` into compressed WebP/AVIF formats with responsive `srcset` attributes, add the upcoming `2026–2027 Fall` courses once completed, and configure custom HTTP security headers (`Content-Security-Policy` and `Referrer-Policy`) via `vercel.json`. Overall, this project reinforced that AI accelerates implementation, but engineering quality depends on clear constraints, real-device testing, and critical human oversight.

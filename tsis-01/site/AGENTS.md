@@ -1,4 +1,7 @@
 # AGENTS.md — Architecture & Conventions
+## Scope
+
+This repository contains a static, multi-page student portfolio website (`index.html` and `privacy.html`) for Akniet Barakhan (KBTU, SITE, Information Systems), supporting Kazakh (`kk`), Russian (`ru`), and English (`en`) without backend dependencies or tracking.
 
 Rules for anyone (human or agent) modifying this project.
 
