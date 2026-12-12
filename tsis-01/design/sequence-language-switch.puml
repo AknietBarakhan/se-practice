@@ -1,0 +1,31 @@
+@startuml
+title Sequence: visitor opens the site and switches language
+actor Visitor
+participant "Browser" as B
+participant "InfinityFree\n(static files, HTTPS)" as S
+participant "i18n.js" as I
+database "localStorage\n(key: lang)" as L
+participant "translations/\nkk.json, ru.json, en.json" as T
+
+Visitor -> B: open https://<subdomain>
+B -> S: GET index.html, CSS, JS
+S --> B: static files
+B -> I: page loaded, init()
+I -> L: read "lang"
+alt saved language exists
+  L --> I: "ru"
+else first visit
+  L --> I: nothing
+  I -> I: take navigator.language\n(kk, ru or en; default en)
+end
+I -> T: fetch "<lang>.json"
+T --> I: key-value texts
+I -> B: fill [data-i18n] elements,\nset <html lang>, page title, alt texts
+
+Visitor -> B: click [KK]
+B -> I: setLanguage("kk")
+I -> L: write "lang" = "kk"
+I -> T: fetch "kk.json"
+T --> I: texts
+I -> B: update all texts without page reload
+@enduml
